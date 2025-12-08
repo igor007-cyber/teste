@@ -1,0 +1,21 @@
+# Porta do servidor
+PORT=
+
+# Configurações do Banco de Dados PostgreSQL
+DB_HOST=localhost
+DB_PORT=5432
+DB_NAME=soumaisadventure
+DB_USER=postgres
+DB_PASSWORD=
+DB_SSL=false
+
+# JWT Secret
+JWT_SECRET=seu_jwt_secret_aqui_mude_em_producao
+JWT_EXPIRES_IN=7d
+
+# Ambiente
+NODE_ENV=development
+
+# Admin inicial (opcional)
+ADMIN_EMAIL=admin@soumaisadventure.com
+ADMIN_PASSWORD=admin123

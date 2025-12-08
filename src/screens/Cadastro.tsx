@@ -1,11 +1,16 @@
 import { useState, useEffect, useRef } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import { gsap } from 'gsap'
+import { authAPI } from '../service/api'
 
 function Cadastro() {
+  const navigate = useNavigate()
   const [formData, setFormData] = useState({
     nomeCompleto: '',
     email: '',
+    celular: '',
+    cidade: '',
+    estado: '',
     dataNascimento: '',
     cpf: '',
     senha: '',
@@ -13,6 +18,8 @@ function Cadastro() {
   })
   const [showSenha, setShowSenha] = useState(false)
   const [showConfirmarSenha, setShowConfirmarSenha] = useState(false)
+  const [loading, setLoading] = useState(false)
+  const [error, setError] = useState('')
   
   const formPanelRef = useRef<HTMLDivElement>(null)
 
@@ -33,7 +40,7 @@ function Cadastro() {
     }
   }, [])
 
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
     const { name, value } = e.target
     setFormData(prev => ({
       ...prev,
@@ -41,20 +48,52 @@ function Cadastro() {
     }))
   }
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
+    setError('')
+    
     if (!senhasIguais) {
-      alert('As senhas não coincidem!')
+      setError('As senhas não coincidem!')
       return
     }
-    // Lógica de cadastro aqui
-    console.log('Cadastro:', formData)
+
+    setLoading(true)
+
+    try {
+      const response = await authAPI.cadastro(formData)
+      
+      if (response.success) {
+        // Salvar token no localStorage
+        localStorage.setItem('token', response.data.token)
+        localStorage.setItem('user', JSON.stringify(response.data.usuario))
+        
+        // Redirecionar baseado no role
+        if (response.data.usuario.role === 'ADMIN') {
+          navigate('/dashboard')
+        } else {
+          navigate('/')
+        }
+      }
+    } catch (err: unknown) {
+      const errorMessage = err instanceof Error ? err.message : 'Erro ao fazer cadastro. Tente novamente.'
+      setError(errorMessage)
+    } finally {
+      setLoading(false)
+    }
   }
 
   const formatCPF = (value: string) => {
     const cpf = value.replace(/\D/g, '')
     if (cpf.length <= 11) {
       return cpf.replace(/(\d{3})(\d{3})(\d{3})(\d{2})/, '$1.$2.$3-$4')
+    }
+    return value
+  }
+
+  const formatCelular = (value: string) => {
+    const celular = value.replace(/\D/g, '')
+    if (celular.length <= 11) {
+      return celular.replace(/(\d{2})(\d{5})(\d{4})/, '($1) $2-$3')
     }
     return value
   }
@@ -91,6 +130,12 @@ function Cadastro() {
           <h2 className="text-3xl font-bold text-white mb-2 text-center">Get Started</h2>
           <p className="text-white/80 text-sm text-center mb-8">Register here to book your adventure</p>
           
+          {error && (
+            <div className="mb-4 p-3 bg-red-500/20 border border-red-500/50 rounded-lg text-red-200 text-sm">
+              {error}
+            </div>
+          )}
+          
           <form onSubmit={handleSubmit} className="space-y-5">
             {/* Campo Nome Completo */}
             <div>
@@ -124,6 +169,88 @@ function Cadastro() {
                 className="w-full px-4 py-3 rounded-lg bg-white/20 backdrop-blur-sm border border-white/30 text-white placeholder-white/60 focus:outline-none focus:ring-2 focus:ring-white/50 focus:border-transparent transition-all"
                 required
               />
+            </div>
+
+            {/* Campo Celular */}
+            <div>
+              <label htmlFor="celular" className="block text-white/90 text-sm font-medium mb-2">
+                Celular
+              </label>
+              <input
+                type="tel"
+                id="celular"
+                name="celular"
+                value={formData.celular}
+                onChange={(e) => {
+                  const formatted = formatCelular(e.target.value)
+                  setFormData(prev => ({ ...prev, celular: formatted }))
+                }}
+                placeholder="(00) 00000-0000"
+                maxLength={15}
+                className="w-full px-4 py-3 rounded-lg bg-white/20 backdrop-blur-sm border border-white/30 text-white placeholder-white/60 focus:outline-none focus:ring-2 focus:ring-white/50 focus:border-transparent transition-all"
+                required
+              />
+            </div>
+
+            {/* Campos Cidade e Estado */}
+            <div className="grid grid-cols-2 gap-4">
+              <div>
+                <label htmlFor="cidade" className="block text-white/90 text-sm font-medium mb-2">
+                  Cidade
+                </label>
+                <input
+                  type="text"
+                  id="cidade"
+                  name="cidade"
+                  value={formData.cidade}
+                  onChange={handleChange}
+                  placeholder="Digite sua cidade"
+                  className="w-full px-4 py-3 rounded-lg bg-white/20 backdrop-blur-sm border border-white/30 text-white placeholder-white/60 focus:outline-none focus:ring-2 focus:ring-white/50 focus:border-transparent transition-all"
+                  required
+                />
+              </div>
+              <div>
+                <label htmlFor="estado" className="block text-white/90 text-sm font-medium mb-2">
+                  Estado
+                </label>
+                <select
+                  id="estado"
+                  name="estado"
+                  value={formData.estado}
+                  onChange={handleChange}
+                  className="w-full px-4 py-3 rounded-lg bg-white/20 backdrop-blur-sm border border-white/30 text-white focus:outline-none focus:ring-2 focus:ring-white/50 focus:border-transparent transition-all"
+                  required
+                >
+                  <option value="" className="bg-gray-800">Selecione o estado</option>
+                  <option value="AC" className="bg-gray-800">Acre</option>
+                  <option value="AL" className="bg-gray-800">Alagoas</option>
+                  <option value="AP" className="bg-gray-800">Amapá</option>
+                  <option value="AM" className="bg-gray-800">Amazonas</option>
+                  <option value="BA" className="bg-gray-800">Bahia</option>
+                  <option value="CE" className="bg-gray-800">Ceará</option>
+                  <option value="DF" className="bg-gray-800">Distrito Federal</option>
+                  <option value="ES" className="bg-gray-800">Espírito Santo</option>
+                  <option value="GO" className="bg-gray-800">Goiás</option>
+                  <option value="MA" className="bg-gray-800">Maranhão</option>
+                  <option value="MT" className="bg-gray-800">Mato Grosso</option>
+                  <option value="MS" className="bg-gray-800">Mato Grosso do Sul</option>
+                  <option value="MG" className="bg-gray-800">Minas Gerais</option>
+                  <option value="PA" className="bg-gray-800">Pará</option>
+                  <option value="PB" className="bg-gray-800">Paraíba</option>
+                  <option value="PR" className="bg-gray-800">Paraná</option>
+                  <option value="PE" className="bg-gray-800">Pernambuco</option>
+                  <option value="PI" className="bg-gray-800">Piauí</option>
+                  <option value="RJ" className="bg-gray-800">Rio de Janeiro</option>
+                  <option value="RN" className="bg-gray-800">Rio Grande do Norte</option>
+                  <option value="RS" className="bg-gray-800">Rio Grande do Sul</option>
+                  <option value="RO" className="bg-gray-800">Rondônia</option>
+                  <option value="RR" className="bg-gray-800">Roraima</option>
+                  <option value="SC" className="bg-gray-800">Santa Catarina</option>
+                  <option value="SP" className="bg-gray-800">São Paulo</option>
+                  <option value="SE" className="bg-gray-800">Sergipe</option>
+                  <option value="TO" className="bg-gray-800">Tocantins</option>
+                </select>
+              </div>
             </div>
 
             {/* Campo Data de Nascimento */}
@@ -244,9 +371,10 @@ function Cadastro() {
             {/* Botão Submit */}
             <button
               type="submit"
-              className="w-full bg-green-600 hover:bg-green-700 text-white font-semibold py-3 px-6 rounded-lg transition-all duration-300 shadow-lg hover:shadow-xl transform hover:scale-[1.02] mt-6"
+              disabled={loading}
+              className="w-full bg-green-600 hover:bg-green-700 disabled:bg-green-400 disabled:cursor-not-allowed text-white font-semibold py-3 px-6 rounded-lg transition-all duration-300 shadow-lg hover:shadow-xl transform hover:scale-[1.02] mt-6"
             >
-              Submit
+              {loading ? 'Cadastrando...' : 'Submit'}
             </button>
 
             {/* Link para Login */}

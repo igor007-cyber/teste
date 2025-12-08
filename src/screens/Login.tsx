@@ -1,11 +1,15 @@
 import { useState, useEffect, useRef } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import { gsap } from 'gsap'
+import { authAPI } from '../service/api'
 
 function Login() {
+  const navigate = useNavigate()
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [showPassword, setShowPassword] = useState(false)
+  const [loading, setLoading] = useState(false)
+  const [error, setError] = useState('')
   
   const leftContentRef = useRef<HTMLDivElement>(null)
   const loginPanelRef = useRef<HTMLDivElement>(null)
@@ -35,10 +39,32 @@ function Login() {
     }
   }, [])
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
-    // Lógica de login aqui
-    console.log('Login:', { email, password })
+    setError('')
+    setLoading(true)
+
+    try {
+      const response = await authAPI.login(email, password)
+      
+      if (response.success) {
+        // Salvar token no localStorage
+        localStorage.setItem('token', response.data.token)
+        localStorage.setItem('user', JSON.stringify(response.data.usuario))
+        
+        // Redirecionar baseado no role
+        if (response.data.usuario.role === 'ADMIN') {
+          navigate('/dashboard')
+        } else {
+          navigate('/')
+        }
+      }
+    } catch (err: unknown) {
+      const errorMessage = err instanceof Error ? err.message : 'Erro ao fazer login. Verifique suas credenciais.'
+      setError(errorMessage)
+    } finally {
+      setLoading(false)
+    }
   }
 
   return (
@@ -96,6 +122,12 @@ function Login() {
             </div>
             
             <h2 className="text-3xl font-bold text-white mb-8 text-center">Login</h2>
+            
+            {error && (
+              <div className="mb-4 p-3 bg-red-500/20 border border-red-500/50 rounded-lg text-red-200 text-sm">
+                {error}
+              </div>
+            )}
             
             <form onSubmit={handleSubmit} className="space-y-6">
               {/* Campo Email */}
@@ -158,9 +190,10 @@ function Login() {
               {/* Botão Sign In */}
               <button
                 type="submit"
-                className="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 px-6 rounded-lg transition-all duration-300 shadow-lg hover:shadow-xl transform hover:scale-[1.02]"
+                disabled={loading}
+                className="w-full bg-blue-600 hover:bg-blue-700 disabled:bg-blue-400 disabled:cursor-not-allowed text-white font-semibold py-3 px-6 rounded-lg transition-all duration-300 shadow-lg hover:shadow-xl transform hover:scale-[1.02]"
               >
-                SIGN IN
+                {loading ? 'Entrando...' : 'SIGN IN'}
               </button>
 
               {/* Create Account */}
