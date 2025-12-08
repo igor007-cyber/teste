@@ -1,10 +1,12 @@
 import { useState, useEffect, useRef } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { gsap } from 'gsap'
-import { authAPI } from '../service/api'
+import { authAPI } from '../../service/api'
+import CadastroMobile from './CadastroMobile'
 
 function Cadastro() {
   const navigate = useNavigate()
+  const [isMobile, setIsMobile] = useState(false)
   const [formData, setFormData] = useState({
     nomeCompleto: '',
     email: '',
@@ -39,6 +41,21 @@ function Cadastro() {
       })
     }
   }, [])
+
+  useEffect(() => {
+    const checkMobile = () => {
+      setIsMobile(window.innerWidth < 768)
+    }
+    
+    checkMobile()
+    window.addEventListener('resize', checkMobile)
+    
+    return () => window.removeEventListener('resize', checkMobile)
+  }, [])
+
+  if (isMobile) {
+    return <CadastroMobile />
+  }
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
     const { name, value } = e.target

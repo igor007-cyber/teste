@@ -1,8 +1,8 @@
 import { BrowserRouter, Routes, Route } from 'react-router-dom'
-import Home from './screens/Home'
-import Login from './screens/Login'
-import Cadastro from './screens/Cadastro'
-import Dashboard from './screens/Dashboard'
+import Home from './screens/Home/Home'
+import Login from './screens/Login/Login'
+import Cadastro from './screens/Cadastro/Cadastro'
+import Dashboard from './screens/Deashboard/Dashboard'
 
 function App() {
   return (
