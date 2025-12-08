@@ -9,6 +9,7 @@ gsap.registerPlugin(ScrollTrigger)
 function Home() {
   const [isMobile, setIsMobile] = useState(false)
   const [currentFeature, setCurrentFeature] = useState(0)
+  const [currentImageIndex, setCurrentImageIndex] = useState(0)
   
   // Refs para animações
   const headerRef = useRef<HTMLElement>(null)
@@ -21,6 +22,13 @@ function Home() {
   const cardsRef = useRef<HTMLDivElement>(null)
   const featureSectionRef = useRef<HTMLElement>(null)
   const footerRef = useRef<HTMLElement>(null)
+
+  // Imagens do carrossel
+  const heroImages = [
+    'https://i.pinimg.com/originals/3d/76/50/3d765011997c2187283c6edc79698f39.jpg',
+    'https://blog.123milhas.com/wp-content/uploads/2022/10/o-que-fazer-canoa-quebrada-pontos-turisticos-passeios-canoa-quebrada-conexao123.jpg',
+    'https://www.cvc.com.br/dicas-de-viagem/wp-content/uploads/2018/05/vila-gale-cumbuco-topo.jpg'
+  ]
 
   const features = [
     {
@@ -224,6 +232,15 @@ function Home() {
     return () => window.removeEventListener('resize', checkMobile)
   }, [])
 
+  // Carrossel automático de imagens
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setCurrentImageIndex((prevIndex) => (prevIndex + 1) % heroImages.length)
+    }, 5000) // Muda a imagem a cada 5 segundos
+
+    return () => clearInterval(interval)
+  }, [heroImages.length])
+
   if (isMobile) {
     return <HomeMobile />
   }
@@ -236,9 +253,11 @@ function Home() {
           <div className="flex items-center justify-between h-20">
             {/* Logo */}
             <div className="flex items-center space-x-2">
-              <div className="w-10 h-10 bg-gradient-to-br from-orange-500 to-orange-600 rounded-lg flex items-center justify-center">
-                <span className="text-white font-bold text-xl">S</span>
-              </div>
+              <img 
+                src="https://i.imgur.com/XXzBfGw.png" 
+                alt="SouMaisAdventure Logo" 
+                className="h-10 w-auto"
+              />
               <span className="text-2xl font-bold text-gray-900">SouMaisAdventure</span>
             </div>
 
@@ -256,14 +275,25 @@ function Home() {
 
       {/* Hero Section */}
       <section 
-        className="relative w-full h-screen flex items-center justify-center text-white"
-        style={{
-          backgroundImage: 'url(https://i.pinimg.com/originals/3d/76/50/3d765011997c2187283c6edc79698f39.jpg)',
-          backgroundSize: 'cover',
-          backgroundPosition: 'center',
-          backgroundRepeat: 'no-repeat'
-        }}
+        className="relative w-full h-screen flex items-center justify-center text-white overflow-hidden"
       >
+        {/* Carrossel de imagens */}
+        <div className="absolute inset-0">
+          {heroImages.map((image, index) => (
+            <div
+              key={index}
+              className={`absolute inset-0 transition-opacity duration-1000 ease-in-out ${
+                index === currentImageIndex ? 'opacity-100' : 'opacity-0'
+              }`}
+              style={{
+                backgroundImage: `url(${image})`,
+                backgroundSize: 'cover',
+                backgroundPosition: 'center',
+                backgroundRepeat: 'no-repeat'
+              }}
+            />
+          ))}
+        </div>
         <div className="absolute inset-0 bg-black/40"></div>
         <div className="relative z-10 max-w-4xl mx-auto px-4 text-center">
           <h1 ref={heroTitleRef} className="text-6xl md:text-8xl font-bold mb-4 drop-shadow-2xl">
@@ -467,9 +497,11 @@ function Home() {
           <div className="grid md:grid-cols-4 gap-8">
             <div>
               <div className="flex items-center space-x-2 mb-4">
-                <div className="w-10 h-10 bg-gradient-to-br from-orange-500 to-orange-600 rounded-lg flex items-center justify-center">
-                  <span className="text-white font-bold text-xl">S</span>
-                </div>
+                <img 
+                  src="https://i.imgur.com/XXzBfGw.png" 
+                  alt="SouMaisAdventure Logo" 
+                  className="h-10 w-auto"
+                />
                 <span className="text-xl font-bold">SouMaisAdventure</span>
               </div>
               <p className="text-gray-400">

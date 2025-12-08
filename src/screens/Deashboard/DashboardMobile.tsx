@@ -188,9 +188,11 @@ function DashboardMobile() {
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
                 </svg>
               </button>
-              <div className="w-8 h-8 bg-gradient-to-br from-orange-500 to-orange-600 rounded-lg flex items-center justify-center">
-                <span className="text-white font-bold">S</span>
-              </div>
+              <img 
+                src="https://i.imgur.com/XXzBfGw.png" 
+                alt="SouMaisAdventure Logo" 
+                className="h-8 w-auto"
+              />
               <h1 className="text-base font-bold text-gray-900">SouMaisAdventure</h1>
             </div>
           </div>
@@ -213,9 +215,11 @@ function DashboardMobile() {
           <div className="flex flex-col h-full">
             <div className="flex items-center justify-between p-3 border-b border-gray-200 bg-orange-50">
               <div className="flex items-center space-x-2">
-                <div className="w-6 h-6 bg-gradient-to-br from-orange-500 to-orange-600 rounded-lg flex items-center justify-center">
-                  <span className="text-white font-bold text-xs">S</span>
-                </div>
+                <img 
+                  src="https://i.imgur.com/XXzBfGw.png" 
+                  alt="SouMaisAdventure Logo" 
+                  className="h-6 w-auto"
+                />
                 <div>
                   <h2 className="text-sm font-bold text-gray-900">Menu Admin</h2>
                   <p className="text-xs text-gray-600">{activeMenu === 'analise' ? 'Análise' : 'Clientes'}</p>
