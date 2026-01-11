@@ -21,6 +21,7 @@ function Home() {
   const sectionTitleRef = useRef<HTMLHeadingElement>(null)
   const cardsRef = useRef<HTMLDivElement>(null)
   const featureSectionRef = useRef<HTMLElement>(null)
+  const testimonialsRef = useRef<HTMLDivElement>(null)
   const footerRef = useRef<HTMLElement>(null)
 
   // Imagens do carrossel
@@ -199,6 +200,25 @@ function Home() {
       })
     }
 
+    // Animação dos Depoimentos
+    if (testimonialsRef.current) {
+      const testimonials = Array.from(testimonialsRef.current.children)
+      gsap.set(testimonials, { y: 50, opacity: 0 })
+      
+      gsap.to(testimonials, {
+        scrollTrigger: {
+          trigger: testimonialsRef.current,
+          start: "top 80%",
+          toggleActions: "play none none none"
+        },
+        y: 0,
+        opacity: 1,
+        duration: 0.8,
+        stagger: 0.15,
+        ease: "power2.out"
+      })
+    }
+
     // Animação do Footer
     if (footerRef.current) {
       gsap.set(footerRef.current, { y: 50, opacity: 0 })
@@ -248,7 +268,7 @@ function Home() {
   return (
     <div className="w-full min-h-screen bg-white">
       {/* Header */}
-      <header ref={headerRef} className="fixed top-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-sm shadow-sm w-full">
+      <header ref={headerRef} className="fixed top-0 left-0 right-0 z-50 shadow-sm w-full" style={{ backgroundColor: '#ffa50c' }}>
         <div className="w-full max-w-[1920px] mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between h-20">
             {/* Logo */}
@@ -256,18 +276,18 @@ function Home() {
               <img 
                 src="https://i.imgur.com/XXzBfGw.png" 
                 alt="SouMaisAdventure Logo" 
-                className="h-10 w-auto"
+                className="h-20 w-auto"
               />
-              <span className="text-2xl font-bold text-gray-900">SouMaisAdventure</span>
+              
             </div>
 
             {/* Navigation Menu Desktop */}
             <nav className="flex items-center space-x-8">
-              <Link to="/" className="text-gray-700 hover:text-orange-600 font-medium transition-colors">Home</Link>
-              <a href="#" className="text-gray-700 hover:text-orange-600 font-medium transition-colors">Sobre</a>
-              <a href="#" className="text-gray-700 hover:text-orange-600 font-medium transition-colors">Viagens</a>
-              <Link to="/login" className="text-gray-700 hover:text-orange-600 font-medium transition-colors">Login</Link>
-              <Link to="/cadastro" className="text-gray-700 hover:text-orange-600 font-medium transition-colors">Cadastro</Link>
+              <Link to="/" className="text-white hover:text-gray-200 font-medium transition-colors">Home</Link>
+              <a href="#" className="text-white hover:text-gray-200 font-medium transition-colors">Sobre</a>
+              <Link to="/viagens" className="text-white hover:text-gray-200 font-medium transition-colors">Viagens</Link>
+              <Link to="/login" className="text-white hover:text-gray-200 font-medium transition-colors">Login</Link>
+              <Link to="/cadastro" className="text-white hover:text-gray-200 font-medium transition-colors">Cadastro</Link>
             </nav>
           </div>
         </div>
@@ -305,31 +325,148 @@ function Home() {
           <p ref={heroTextRef} className="text-lg md:text-xl mb-8 max-w-2xl mx-auto leading-relaxed drop-shadow-md">
             Viagens cuidadosamente planejadas do início ao fim. Você só precisa se preocupar em aproveitar cada momento da sua aventura.
           </p>
-          <button ref={heroButtonRef} className="bg-gradient-to-r from-orange-500 to-orange-600 text-white px-8 py-4 rounded-lg text-lg font-bold hover:from-orange-600 hover:to-orange-700 transition-all shadow-2xl hover:shadow-orange-500/50 transform hover:scale-105">
+          <button ref={heroButtonRef} className="text-white px-8 py-4 rounded-lg text-lg font-bold transition-all shadow-2xl transform hover:scale-105" style={{ backgroundColor: '#F6A32A' }}>
             VER DESTINOS DISPONÍVEIS
           </button>
         </div>
       </section>
 
-      {/* Metrics Section */}
+      {/* Vídeos Section */}
       <section className="w-full py-16 bg-gradient-to-b from-white to-gray-50">
         <div className="w-full max-w-[1920px] mx-auto px-4">
-          <div ref={metricsRef} className="grid grid-cols-2 md:grid-cols-4 gap-8">
-            <div className="text-center">
-              <div className="text-5xl md:text-6xl font-bold text-orange-600 mb-2">15+</div>
-              <div className="text-gray-700 font-medium">Destinos</div>
+          <div className="text-center mb-12">
+            <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-4">
+              Experiências reais da SouMais Adventure
+            </h2>
+            <p className="text-lg md:text-xl text-gray-600 max-w-3xl mx-auto leading-relaxed">
+              Veja como foram alguns dos nossos passeios! Aventura, diversão e paisagens incríveis. Aqui você sente um pouco do clima dos nossos grupos e dos destinos que visitamos.
+            </p>
+          </div>
+          <div ref={metricsRef} className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {/* VIDEO 1 */}
+            <div className="w-full rounded-2xl overflow-hidden shadow-lg">
+              <iframe
+                width="100%"
+                height="350"
+                src="https://www.youtube.com/embed/AMC-zCVzXpQ"
+                title="Rapel Friends - Rope Jump - Iguatu - Sou mais Adventure"
+                frameBorder="0"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                referrerPolicy="strict-origin-when-cross-origin"
+                allowFullScreen
+                className="w-full"
+              ></iframe>
+              <div className="p-4 bg-white">
+                <h3 className="font-semibold text-lg text-gray-900">Aventura em Iguatu – Rope Jump</h3>
+                <p className="text-gray-600 text-sm mt-1">
+                  Emoção garantida com o grupo da SouMais Adventure em um dos passeios radicais mais buscados.
+                </p>
+              </div>
             </div>
-            <div className="text-center">
-              <div className="text-5xl md:text-6xl font-bold text-orange-600 mb-2">500+</div>
-              <div className="text-gray-700 font-medium">Aventureiros</div>
+
+            {/* VIDEO 2 */}
+            <div className="w-full rounded-2xl overflow-hidden shadow-lg">
+              <iframe
+                width="100%"
+                height="350"
+                src="https://www.youtube.com/embed/MTaFLDQUHkM"
+                title="Passeio SouMais Adventure"
+                frameBorder="0"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                referrerPolicy="strict-origin-when-cross-origin"
+                allowFullScreen
+                className="w-full"
+              ></iframe>
+              <div className="p-4 bg-white">
+                <h3 className="font-semibold text-lg text-gray-900">Passeio em Grupo – Litoral Nordestino</h3>
+                <p className="text-gray-600 text-sm mt-1">
+                  Registro de uma viagem organizada com transporte, guia e tempo livre para curtir o destino.
+                </p>
+              </div>
             </div>
-            <div className="text-center">
-              <div className="text-5xl md:text-6xl font-bold text-orange-600 mb-2">50K+</div>
-              <div className="text-gray-700 font-medium">Km Percorridos</div>
+
+            {/* VIDEO 3 */}
+            <div className="w-full rounded-2xl overflow-hidden shadow-lg">
+              <iframe
+                width="100%"
+                height="350"
+                src="https://www.youtube.com/embed/y4uGygQ7aTA"
+                title="Passeio SouMais Adventure"
+                frameBorder="0"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                referrerPolicy="strict-origin-when-cross-origin"
+                allowFullScreen
+                className="w-full"
+              ></iframe>
+              <div className="p-4 bg-white">
+                <h3 className="font-semibold text-lg text-gray-900">Momentos inesquecíveis</h3>
+                <p className="text-gray-600 text-sm mt-1">
+                  Vídeo cheio de boas memórias, sorrisos e paisagens incríveis para guardar pra sempre.
+                </p>
+              </div>
             </div>
-            <div className="text-center">
-              <div className="text-5xl md:text-6xl font-bold text-orange-600 mb-2">∞</div>
-              <div className="text-gray-700 font-medium">Experiências</div>
+
+            {/* VIDEO 4 */}
+            <div className="w-full rounded-2xl overflow-hidden shadow-lg">
+              <iframe
+                width="100%"
+                height="350"
+                src="https://www.youtube.com/embed/qQE_k0SNdZo"
+                title="Passeio litoral SouMais Adventure"
+                frameBorder="0"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                referrerPolicy="strict-origin-when-cross-origin"
+                allowFullScreen
+                className="w-full"
+              ></iframe>
+              <div className="p-4 bg-white">
+                <h3 className="font-semibold text-lg text-gray-900">Tour pelas praias</h3>
+                <p className="text-gray-600 text-sm mt-1">
+                  Aquele passeio completão, passando por vários pontos turísticos em um único dia.
+                </p>
+              </div>
+            </div>
+
+            {/* VIDEO 5 */}
+            <div className="w-full rounded-2xl overflow-hidden shadow-lg">
+              <iframe
+                width="100%"
+                height="350"
+                src="https://www.youtube.com/embed/HFqPKwcauO4"
+                title="Resort e Day Use SouMais Adventure"
+                frameBorder="0"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                referrerPolicy="strict-origin-when-cross-origin"
+                allowFullScreen
+                className="w-full"
+              ></iframe>
+              <div className="p-4 bg-white">
+                <h3 className="font-semibold text-lg text-gray-900">Day Use & Conforto</h3>
+                <p className="text-gray-600 text-sm mt-1">
+                  Piscinas, lazer e muita tranquilidade para relaxar após os passeios.
+                </p>
+              </div>
+            </div>
+
+            {/* VIDEO 6 */}
+            <div className="w-full rounded-2xl overflow-hidden shadow-lg">
+              <iframe
+                width="100%"
+                height="350"
+                src="https://www.youtube.com/embed/rgW9L-yGtMY"
+                title="Réveillon em Pipa - SouMais Adventure"
+                frameBorder="0"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                referrerPolicy="strict-origin-when-cross-origin"
+                allowFullScreen
+                className="w-full"
+              ></iframe>
+              <div className="p-4 bg-white">
+                <h3 className="font-semibold text-lg text-gray-900">Réveillon em Pipa – RN</h3>
+                <p className="text-gray-600 text-sm mt-1">
+                  Uma virada inesquecível com praia, música e toda organização da SouMais Adventure.
+                </p>
+              </div>
             </div>
           </div>
         </div>
@@ -424,10 +561,10 @@ function Home() {
           <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-12 text-center">
             SouMaisAdventure é:
           </h2>
-          <div className="grid lg:grid-cols-2 gap-12 items-center">
+          <div className="grid lg:grid-cols-2 gap-12 items-start">
             <div>
               <div className="mb-8">
-                <div className="text-6xl font-bold text-orange-600 mb-4">
+                <div className="text-6xl font-bold mb-4" style={{ color: '#F6A32A' }}>
                   {String(currentFeature + 1).padStart(2, '0')}
                 </div>
                 <h3 className="text-3xl font-bold text-gray-900 mb-4">
@@ -446,9 +583,10 @@ function Home() {
                     onClick={() => setCurrentFeature(index)}
                     className={`w-12 h-12 rounded-full flex items-center justify-center font-semibold transition-all ${
                       index === currentFeature
-                        ? 'bg-orange-600 text-white'
+                        ? 'text-white'
                         : 'bg-gray-200 text-gray-600 hover:bg-gray-300'
                     }`}
+                    style={index === currentFeature ? { backgroundColor: '#F6A32A' } : {}}
                   >
                     {String(index + 1).padStart(2, '0')}
                   </button>
@@ -459,7 +597,8 @@ function Home() {
               <div className="flex items-center space-x-4">
                 <button
                   onClick={() => setCurrentFeature((prev) => (prev === 0 ? features.length - 1 : prev - 1))}
-                  className="w-14 h-14 rounded-full bg-orange-600 text-white flex items-center justify-center hover:bg-orange-700 transition-colors shadow-lg"
+                  className="w-14 h-14 rounded-full text-white flex items-center justify-center transition-colors shadow-lg hover:opacity-90"
+                  style={{ backgroundColor: '#F6A32A' }}
                 >
                   <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
@@ -467,7 +606,8 @@ function Home() {
                 </button>
                 <button
                   onClick={() => setCurrentFeature((prev) => (prev === features.length - 1 ? 0 : prev + 1))}
-                  className="w-14 h-14 rounded-full bg-orange-600 text-white flex items-center justify-center hover:bg-orange-700 transition-colors shadow-lg"
+                  className="w-14 h-14 rounded-full text-white flex items-center justify-center transition-colors shadow-lg hover:opacity-90"
+                  style={{ backgroundColor: '#F6A32A' }}
                 >
                   <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
@@ -476,16 +616,300 @@ function Home() {
               </div>
             </div>
 
-            {/* Image Placeholder */}
-            <div className="relative h-96 lg:h-[500px] rounded-2xl overflow-hidden shadow-2xl">
-              <div className="absolute inset-0 bg-gradient-to-br from-orange-400 via-orange-500 to-orange-600 flex items-center justify-center">
-                <div className="text-center text-white p-8">
-                  <svg className="w-32 h-32 mx-auto mb-4 opacity-50" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
-                  </svg>
-                  <p className="text-xl font-semibold">Imagem da Aventura</p>
+            {/* Vídeos do YouTube */}
+            <div className="w-full">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                {/* VIDEO 1 */}
+                <div className="w-full rounded-2xl overflow-hidden shadow-lg">
+                  <iframe
+                    width="100%"
+                    height="350"
+                    src="https://www.youtube.com/embed/AMC-zCVzXpQ"
+                    title="Rapel Friends - Rope Jump - Iguatu - Sou mais Adventure"
+                    frameBorder="0"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    referrerPolicy="strict-origin-when-cross-origin"
+                    allowFullScreen
+                    className="w-full"
+                  ></iframe>
+                  <div className="p-4 bg-white">
+                    <h3 className="font-semibold text-lg text-gray-900">Aventura em Iguatu – Rope Jump</h3>
+                    <p className="text-gray-600 text-sm mt-1">
+                      Emoção garantida com o grupo da SouMais Adventure em um dos passeios radicais mais buscados.
+                    </p>
+                  </div>
+                </div>
+
+                {/* VIDEO 2 */}
+                <div className="w-full rounded-2xl overflow-hidden shadow-lg">
+                  <iframe
+                    width="100%"
+                    height="350"
+                    src="https://www.youtube.com/embed/MTaFLDQUHkM"
+                    title="Passeio SouMais Adventure"
+                    frameBorder="0"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    referrerPolicy="strict-origin-when-cross-origin"
+                    allowFullScreen
+                    className="w-full"
+                  ></iframe>
+                  <div className="p-4 bg-white">
+                    <h3 className="font-semibold text-lg text-gray-900">Passeio em Grupo – Litoral Nordestino</h3>
+                    <p className="text-gray-600 text-sm mt-1">
+                      Registro de uma viagem organizada com transporte, guia e tempo livre para curtir o destino.
+                    </p>
+                  </div>
+                </div>
+
+                {/* VIDEO 3 */}
+                <div className="w-full rounded-2xl overflow-hidden shadow-lg">
+                  <iframe
+                    width="100%"
+                    height="350"
+                    src="https://www.youtube.com/embed/y4uGygQ7aTA"
+                    title="Passeio SouMais Adventure"
+                    frameBorder="0"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    referrerPolicy="strict-origin-when-cross-origin"
+                    allowFullScreen
+                    className="w-full"
+                  ></iframe>
+                  <div className="p-4 bg-white">
+                    <h3 className="font-semibold text-lg text-gray-900">Momentos inesquecíveis</h3>
+                    <p className="text-gray-600 text-sm mt-1">
+                      Vídeo cheio de boas memórias, sorrisos e paisagens incríveis para guardar pra sempre.
+                    </p>
+                  </div>
+                </div>
+
+                {/* VIDEO 4 */}
+                <div className="w-full rounded-2xl overflow-hidden shadow-lg">
+                  <iframe
+                    width="100%"
+                    height="350"
+                    src="https://www.youtube.com/embed/qQE_k0SNdZo"
+                    title="Passeio litoral SouMais Adventure"
+                    frameBorder="0"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    referrerPolicy="strict-origin-when-cross-origin"
+                    allowFullScreen
+                    className="w-full"
+                  ></iframe>
+                  <div className="p-4 bg-white">
+                    <h3 className="font-semibold text-lg text-gray-900">Tour pelas praias</h3>
+                    <p className="text-gray-600 text-sm mt-1">
+                      Aquele passeio completão, passando por vários pontos turísticos em um único dia.
+                    </p>
+                  </div>
+                </div>
+
+                {/* VIDEO 5 */}
+                <div className="w-full rounded-2xl overflow-hidden shadow-lg">
+                  <iframe
+                    width="100%"
+                    height="350"
+                    src="https://www.youtube.com/embed/HFqPKwcauO4"
+                    title="Resort e Day Use SouMais Adventure"
+                    frameBorder="0"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    referrerPolicy="strict-origin-when-cross-origin"
+                    allowFullScreen
+                    className="w-full"
+                  ></iframe>
+                  <div className="p-4 bg-white">
+                    <h3 className="font-semibold text-lg text-gray-900">Day Use & Conforto</h3>
+                    <p className="text-gray-600 text-sm mt-1">
+                      Piscinas, lazer e muita tranquilidade para relaxar após os passeios.
+                    </p>
+                  </div>
+                </div>
+
+                {/* VIDEO 6 */}
+                <div className="w-full rounded-2xl overflow-hidden shadow-lg">
+                  <iframe
+                    width="100%"
+                    height="350"
+                    src="https://www.youtube.com/embed/rgW9L-yGtMY"
+                    title="Réveillon em Pipa - SouMais Adventure"
+                    frameBorder="0"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    referrerPolicy="strict-origin-when-cross-origin"
+                    allowFullScreen
+                    className="w-full"
+                  ></iframe>
+                  <div className="p-4 bg-white">
+                    <h3 className="font-semibold text-lg text-gray-900">Réveillon em Pipa – RN</h3>
+                    <p className="text-gray-600 text-sm mt-1">
+                      Uma virada inesquecível com praia, música e toda organização da SouMais Adventure.
+                    </p>
+                  </div>
                 </div>
               </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Depoimentos Section */}
+      <section className="w-full py-20 bg-gray-100">
+        <div className="w-full max-w-[1920px] mx-auto px-4">
+          <div className="text-center mb-12">
+            <h2 className="text-4xl md:text-5xl font-bold mb-2">
+              <span className="text-gray-900">Depoimentos</span>{' '}
+              <span className="text-blue-600">dos Nossos Clientes</span>
+            </h2>
+            <p className="text-gray-600 text-lg mt-4">
+              Veja o que nossos aventureiros têm a dizer sobre suas experiências conosco
+            </p>
+          </div>
+          
+          <div ref={testimonialsRef} className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            {/* Depoimento 1 */}
+            <div className="bg-white rounded-xl shadow-lg p-6 hover:shadow-xl transition-shadow">
+              <div className="flex items-center justify-center mb-4">
+                <div className="relative">
+                  <div className="w-20 h-20 rounded-full bg-blue-100 border-2 border-gray-200 overflow-hidden">
+                    <img
+                      src="https://i.pinimg.com/originals/4e/45/88/4e458893b1fdc033508016e09fa5553c.jpg"
+                      alt="Maria Silva"
+                      className="w-full h-full object-cover"
+                    />
+                  </div>
+                </div>
+              </div>
+              
+              {/* Estrelas */}
+              <div className="flex justify-center mb-3">
+                {[...Array(5)].map((_, i) => (
+                  <svg key={i} className="w-5 h-5 text-blue-500" fill="currentColor" viewBox="0 0 20 20">
+                    <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                  </svg>
+                ))}
+              </div>
+              
+              <h3 className="text-xl font-bold text-gray-900 text-center mb-1">Maria Silva</h3>
+              <p className="text-gray-600 text-sm text-center mb-4">CEO da Empresa</p>
+              
+              <div className="flex justify-center mb-4">
+                <svg className="w-12 h-12 text-blue-500 opacity-50" fill="currentColor" viewBox="0 0 24 24">
+                  <path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.996 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.984zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z"/>
+                </svg>
+              </div>
+              
+              <p className="text-gray-700 text-center leading-relaxed">
+                "A SouMais Adventure superou todas as minhas expectativas! A organização foi impecável, os guias são profissionais e conhecem cada detalhe dos destinos. Foi uma experiência transformadora que recomendo a todos!"
+              </p>
+            </div>
+
+            {/* Depoimento 2 - Destaque */}
+            <div className="bg-blue-600 rounded-xl shadow-lg p-6 hover:shadow-xl transition-shadow">
+              <div className="flex items-center justify-center mb-4">
+                <div className="relative">
+                  <div className="w-20 h-20 rounded-full bg-pink-100 border-2 border-white overflow-hidden">
+                    <img
+                      src="https://invekta.rs/wp-content/uploads/2023/03/zorana-stosica-freepik.webp"
+                      alt="João Santos"
+                      className="w-full h-full object-cover"
+                    />
+                  </div>
+                </div>
+              </div>
+              
+              {/* Estrelas */}
+              <div className="flex justify-center mb-3">
+                {[...Array(5)].map((_, i) => (
+                  <svg key={i} className="w-5 h-5 text-white" fill="currentColor" viewBox="0 0 20 20">
+                    <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                  </svg>
+                ))}
+              </div>
+              
+              <h3 className="text-xl font-bold text-white text-center mb-1">João Santos</h3>
+              <p className="text-white text-sm text-center mb-4 opacity-90">Aventureiro</p>
+              
+              <div className="flex justify-center mb-4">
+                <svg className="w-12 h-12 text-white opacity-50" fill="currentColor" viewBox="0 0 24 24">
+                  <path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.996 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.984zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z"/>
+                </svg>
+              </div>
+              
+              <p className="text-white text-center leading-relaxed">
+                "Nunca imaginei que uma viagem pudesse ser tão completa e emocionante! A SouMais Adventure cuida de cada detalhe, desde o planejamento até o retorno. Os destinos escolhidos são incríveis e a equipe faz você se sentir parte de uma família!"
+              </p>
+            </div>
+
+            {/* Depoimento 3 */}
+            <div className="bg-white rounded-xl shadow-lg p-6 hover:shadow-xl transition-shadow">
+              <div className="flex items-center justify-center mb-4">
+                <div className="relative">
+                  <div className="w-20 h-20 rounded-full bg-gray-100 border-2 border-gray-200 overflow-hidden">
+                    <img
+                      src="https://th.bing.com/th/id/R.564313161a626e30d56b374cd3336c34?rik=JfNh%2bl5twbpPWQ&pid=ImgRaw&r=0"
+                      alt="Ana Costa"
+                      className="w-full h-full object-cover"
+                    />
+                  </div>
+                </div>
+              </div>
+              
+              {/* Estrelas */}
+              <div className="flex justify-center mb-3">
+                {[...Array(5)].map((_, i) => (
+                  <svg key={i} className="w-5 h-5 text-blue-500" fill="currentColor" viewBox="0 0 20 20">
+                    <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                  </svg>
+                ))}
+              </div>
+              
+              <h3 className="text-xl font-bold text-gray-900 text-center mb-1">Ana Costa</h3>
+              <p className="text-gray-600 text-sm text-center mb-4">Empresária</p>
+              
+              <div className="flex justify-center mb-4">
+                <svg className="w-12 h-12 text-blue-500 opacity-50" fill="currentColor" viewBox="0 0 24 24">
+                  <path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.996 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.984zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z"/>
+                </svg>
+              </div>
+              
+              <p className="text-gray-700 text-center leading-relaxed">
+                "As viagens da SouMais Adventure são simplesmente perfeitas! Cada momento foi planejado com carinho e atenção. Conheci lugares incríveis, fiz amigos para a vida toda e vivi experiências que jamais esquecerei. Já estou planejando a próxima!"
+              </p>
+            </div>
+
+            {/* Depoimento 4 */}
+            <div className="bg-white rounded-xl shadow-lg p-6 hover:shadow-xl transition-shadow">
+              <div className="flex items-center justify-center mb-4">
+                <div className="relative">
+                  <div className="w-20 h-20 rounded-full bg-amber-100 border-2 border-gray-200 overflow-hidden">
+                    <img
+                      src="https://i.pinimg.com/originals/fb/69/de/fb69de89559a85f75607fa7376af3230.jpg"
+                      alt="Carlos Oliveira"
+                      className="w-full h-full object-cover"
+                    />
+                  </div>
+                </div>
+              </div>
+              
+              {/* Estrelas */}
+              <div className="flex justify-center mb-3">
+                {[...Array(5)].map((_, i) => (
+                  <svg key={i} className="w-5 h-5 text-blue-500" fill="currentColor" viewBox="0 0 20 20">
+                    <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                  </svg>
+                ))}
+              </div>
+              
+              <h3 className="text-xl font-bold text-gray-900 text-center mb-1">Carlos Oliveira</h3>
+              <p className="text-gray-600 text-sm text-center mb-4">Fotógrafo</p>
+              
+              <div className="flex justify-center mb-4">
+                <svg className="w-12 h-12 text-blue-500 opacity-50" fill="currentColor" viewBox="0 0 24 24">
+                  <path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.996 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.984zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z"/>
+                </svg>
+              </div>
+              
+              <p className="text-gray-700 text-center leading-relaxed">
+                "Como fotógrafo, procuro sempre os melhores destinos e a SouMais Adventure me surpreendeu! Não só os lugares são espetaculares, mas a organização e o cuidado com cada detalhe tornam a experiência ainda mais especial. Recomendo de olhos fechados!"
+              </p>
             </div>
           </div>
         </div>
@@ -511,29 +935,29 @@ function Home() {
             <div>
               <h4 className="font-bold mb-4">Links Rápidos</h4>
               <ul className="space-y-2 text-gray-400">
-                <li><a href="#" className="hover:text-orange-500 transition-colors">Home</a></li>
-                <li><a href="#" className="hover:text-orange-500 transition-colors">Sobre</a></li>
-                <li><a href="#" className="hover:text-orange-500 transition-colors">Viagens</a></li>
+                <li><a href="#" className="transition-colors" style={{ color: '#F6A32A' }} onMouseEnter={(e) => e.currentTarget.style.color = '#F6A32A'} onMouseLeave={(e) => e.currentTarget.style.color = '#F6A32A'}>Home</a></li>
+                <li><a href="#" className="transition-colors" style={{ color: '#F6A32A' }} onMouseEnter={(e) => e.currentTarget.style.color = '#F6A32A'} onMouseLeave={(e) => e.currentTarget.style.color = '#F6A32A'}>Sobre</a></li>
+                <li><a href="#" className="transition-colors" style={{ color: '#F6A32A' }} onMouseEnter={(e) => e.currentTarget.style.color = '#F6A32A'} onMouseLeave={(e) => e.currentTarget.style.color = '#F6A32A'}>Viagens</a></li>
               </ul>
             </div>
             <div>
               <h4 className="font-bold mb-4">Conta</h4>
               <ul className="space-y-2 text-gray-400">
-                <li><Link to="/login" className="hover:text-orange-500 transition-colors">Login</Link></li>
-                <li><Link to="/cadastro" className="hover:text-orange-500 transition-colors">Cadastro</Link></li>
-                <li><a href="#" className="hover:text-orange-500 transition-colors">Minhas Viagens</a></li>
+                <li><Link to="/login" className="transition-colors" style={{ color: '#F6A32A' }} onMouseEnter={(e) => e.currentTarget.style.color = '#F6A32A'} onMouseLeave={(e) => e.currentTarget.style.color = '#F6A32A'}>Login</Link></li>
+                <li><Link to="/cadastro" className="transition-colors" style={{ color: '#F6A32A' }} onMouseEnter={(e) => e.currentTarget.style.color = '#F6A32A'} onMouseLeave={(e) => e.currentTarget.style.color = '#F6A32A'}>Cadastro</Link></li>
+                <li><a href="#" className="transition-colors" style={{ color: '#F6A32A' }} onMouseEnter={(e) => e.currentTarget.style.color = '#F6A32A'} onMouseLeave={(e) => e.currentTarget.style.color = '#F6A32A'}>Minhas Viagens</a></li>
               </ul>
             </div>
             <div>
               <h4 className="font-bold mb-4">Contato</h4>
               <ul className="space-y-2 text-gray-400">
                 <li>
-                  <a href="mailto:agenciaadventureturismo@gmail.com" className="hover:text-orange-500 transition-colors">
+                  <a href="mailto:agenciaadventureturismo@gmail.com" className="transition-colors" style={{ color: '#F6A32A' }} onMouseEnter={(e) => e.currentTarget.style.color = '#F6A32A'} onMouseLeave={(e) => e.currentTarget.style.color = '#F6A32A'}>
                     agenciaadventureturismo@gmail.com
                   </a>
                 </li>
                 <li>
-                  <a href="tel:+5588996629893" className="hover:text-orange-500 transition-colors">
+                  <a href="tel:+5588996629893" className="transition-colors" style={{ color: '#F6A32A' }} onMouseEnter={(e) => e.currentTarget.style.color = '#F6A32A'} onMouseLeave={(e) => e.currentTarget.style.color = '#F6A32A'}>
                     (88) 9 9662-9893
                   </a>
                 </li>
@@ -542,7 +966,10 @@ function Home() {
                     href="https://www.facebook.com/people/Ag%C3%AAncia-Soumaisadventure/61562710636690/?ref=_xav_ig_profile_page_web#" 
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="hover:text-orange-500 transition-colors"
+                    className="transition-colors"
+                    style={{ color: '#F6A32A' }}
+                    onMouseEnter={(e) => e.currentTarget.style.color = '#F6A32A'}
+                    onMouseLeave={(e) => e.currentTarget.style.color = '#F6A32A'}
                     aria-label="Curta nossa página no Facebook"
                   >
                     <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
@@ -553,7 +980,10 @@ function Home() {
                     href="https://www.instagram.com/soumaisadventure?igsh=bDRkaDNkdHUwZmMy" 
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="hover:text-orange-500 transition-colors"
+                    className="transition-colors"
+                    style={{ color: '#F6A32A' }}
+                    onMouseEnter={(e) => e.currentTarget.style.color = '#F6A32A'}
+                    onMouseLeave={(e) => e.currentTarget.style.color = '#F6A32A'}
                     aria-label="Siga-nos no Instagram"
                   >
                     <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">

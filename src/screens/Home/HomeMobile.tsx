@@ -207,7 +207,7 @@ function HomeMobile() {
   return (
     <div className="w-full min-h-screen bg-white">
       {/* Header Mobile */}
-      <header ref={headerRef} className="fixed top-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-sm shadow-sm w-full">
+      <header ref={headerRef} className="fixed top-0 left-0 right-0 z-50 shadow-sm w-full" style={{ backgroundColor: '#ffa50c' }}>
         <div className="w-full px-4">
           <div className="flex items-center justify-between h-16">
             <div className="flex items-center space-x-2">
@@ -216,12 +216,11 @@ function HomeMobile() {
                 alt="SouMaisAdventure Logo" 
                 className="h-8 w-auto"
               />
-              <span className="text-lg font-bold text-gray-900">SouMaisAdventure</span>
             </div>
 
             <button
               onClick={() => setIsMenuOpen(!isMenuOpen)}
-              className="p-2 rounded-lg text-gray-700 hover:bg-gray-100 transition-colors"
+              className="p-2 rounded-lg text-white hover:bg-white/20 transition-colors"
               aria-label="Toggle menu"
             >
               {isMenuOpen ? (
@@ -267,35 +266,100 @@ function HomeMobile() {
             <Link
               to="/"
               onClick={closeMenu}
-              className="block py-3 px-4 text-gray-700 hover:bg-orange-50 hover:text-orange-600 font-medium rounded-lg transition-colors"
+              className="block py-3 px-4 text-gray-700 font-medium rounded-lg transition-colors"
+              style={{ 
+                color: '#735E46',
+                '--hover-bg': '#F6A32A20',
+                '--hover-color': '#F6A32A'
+              } as React.CSSProperties}
+              onMouseEnter={(e) => {
+                e.currentTarget.style.backgroundColor = '#F6A32A20';
+                e.currentTarget.style.color = '#F6A32A';
+              }}
+              onMouseLeave={(e) => {
+                e.currentTarget.style.backgroundColor = 'transparent';
+                e.currentTarget.style.color = '#735E46';
+              }}
             >
               Home
             </Link>
             <a
               href="#"
               onClick={closeMenu}
-              className="block py-3 px-4 text-gray-700 hover:bg-orange-50 hover:text-orange-600 font-medium rounded-lg transition-colors"
+              className="block py-3 px-4 text-gray-700 font-medium rounded-lg transition-colors"
+              style={{ 
+                color: '#735E46',
+                '--hover-bg': '#F6A32A20',
+                '--hover-color': '#F6A32A'
+              } as React.CSSProperties}
+              onMouseEnter={(e) => {
+                e.currentTarget.style.backgroundColor = '#F6A32A20';
+                e.currentTarget.style.color = '#F6A32A';
+              }}
+              onMouseLeave={(e) => {
+                e.currentTarget.style.backgroundColor = 'transparent';
+                e.currentTarget.style.color = '#735E46';
+              }}
             >
               Sobre
             </a>
             <a
               href="#"
               onClick={closeMenu}
-              className="block py-3 px-4 text-gray-700 hover:bg-orange-50 hover:text-orange-600 font-medium rounded-lg transition-colors"
+              className="block py-3 px-4 text-gray-700 font-medium rounded-lg transition-colors"
+              style={{ 
+                color: '#735E46',
+                '--hover-bg': '#F6A32A20',
+                '--hover-color': '#F6A32A'
+              } as React.CSSProperties}
+              onMouseEnter={(e) => {
+                e.currentTarget.style.backgroundColor = '#F6A32A20';
+                e.currentTarget.style.color = '#F6A32A';
+              }}
+              onMouseLeave={(e) => {
+                e.currentTarget.style.backgroundColor = 'transparent';
+                e.currentTarget.style.color = '#735E46';
+              }}
             >
               Viagens
             </a>
             <Link
               to="/login"
               onClick={closeMenu}
-              className="block py-3 px-4 text-gray-700 hover:bg-orange-50 hover:text-orange-600 font-medium rounded-lg transition-colors"
+              className="block py-3 px-4 text-gray-700 font-medium rounded-lg transition-colors"
+              style={{ 
+                color: '#735E46',
+                '--hover-bg': '#F6A32A20',
+                '--hover-color': '#F6A32A'
+              } as React.CSSProperties}
+              onMouseEnter={(e) => {
+                e.currentTarget.style.backgroundColor = '#F6A32A20';
+                e.currentTarget.style.color = '#F6A32A';
+              }}
+              onMouseLeave={(e) => {
+                e.currentTarget.style.backgroundColor = 'transparent';
+                e.currentTarget.style.color = '#735E46';
+              }}
             >
               Login
             </Link>
             <Link
               to="/cadastro"
               onClick={closeMenu}
-              className="block py-3 px-4 text-gray-700 hover:bg-orange-50 hover:text-orange-600 font-medium rounded-lg transition-colors"
+              className="block py-3 px-4 text-gray-700 font-medium rounded-lg transition-colors"
+              style={{ 
+                color: '#735E46',
+                '--hover-bg': '#F6A32A20',
+                '--hover-color': '#F6A32A'
+              } as React.CSSProperties}
+              onMouseEnter={(e) => {
+                e.currentTarget.style.backgroundColor = '#F6A32A20';
+                e.currentTarget.style.color = '#F6A32A';
+              }}
+              onMouseLeave={(e) => {
+                e.currentTarget.style.backgroundColor = 'transparent';
+                e.currentTarget.style.color = '#735E46';
+              }}
             >
               Cadastro
             </Link>
@@ -332,7 +396,7 @@ function HomeMobile() {
           <p className="text-base mb-6 font-light drop-shadow-lg">
             Descubra o mundo de uma forma única e emocionante
           </p>
-          <button className="bg-gradient-to-r from-orange-500 to-orange-600 text-white px-6 py-3 rounded-lg text-base font-bold hover:from-orange-600 hover:to-orange-700 transition-all shadow-2xl">
+          <button className="text-white px-6 py-3 rounded-lg text-base font-bold transition-all shadow-2xl hover:opacity-90" style={{ backgroundColor: '#F6A32A' }}>
             VER DESTINOS
           </button>
         </div>
@@ -343,20 +407,20 @@ function HomeMobile() {
         <div className="w-full px-4">
           <div ref={metricsRef} className="grid grid-cols-2 gap-4">
             <div className="text-center">
-              <div className="text-3xl font-bold text-orange-600 mb-1">15+</div>
-              <div className="text-sm text-gray-700 font-medium">Destinos</div>
+              <div className="text-3xl font-bold mb-1" style={{ color: '#0080C0' }}>15+</div>
+              <div className="text-sm font-medium" style={{ color: '#735E46' }}>Destinos</div>
             </div>
             <div className="text-center">
-              <div className="text-3xl font-bold text-orange-600 mb-1">500+</div>
-              <div className="text-sm text-gray-700 font-medium">Aventureiros</div>
+              <div className="text-3xl font-bold mb-1" style={{ color: '#90C044' }}>500+</div>
+              <div className="text-sm font-medium" style={{ color: '#735E46' }}>Aventureiros</div>
             </div>
             <div className="text-center">
-              <div className="text-3xl font-bold text-orange-600 mb-1">50K+</div>
-              <div className="text-sm text-gray-700 font-medium">Km Percorridos</div>
+              <div className="text-3xl font-bold mb-1" style={{ color: '#F6A32A' }}>50K+</div>
+              <div className="text-sm font-medium" style={{ color: '#735E46' }}>Km Percorridos</div>
             </div>
             <div className="text-center">
-              <div className="text-3xl font-bold text-orange-600 mb-1">∞</div>
-              <div className="text-sm text-gray-700 font-medium">Experiências</div>
+              <div className="text-3xl font-bold mb-1" style={{ color: '#0080C0' }}>∞</div>
+              <div className="text-sm font-medium" style={{ color: '#735E46' }}>Experiências</div>
             </div>
           </div>
         </div>
@@ -434,7 +498,7 @@ function HomeMobile() {
             </div>
           </div>
           <div className="text-center">
-            <button className="bg-gradient-to-r from-orange-500 to-orange-600 text-white px-6 py-3 rounded-lg text-base font-bold hover:from-orange-600 hover:to-orange-700 transition-all shadow-lg">
+            <button className="text-white px-6 py-3 rounded-lg text-base font-bold transition-all shadow-lg hover:opacity-90" style={{ backgroundColor: '#F6A32A' }}>
               CONHECER PROGRAMAÇÃO
             </button>
           </div>
@@ -449,7 +513,7 @@ function HomeMobile() {
           </h2>
           <div className="space-y-6">
             <div>
-              <div className="text-4xl font-bold text-orange-600 mb-3">
+              <div className="text-4xl font-bold mb-3" style={{ color: '#F6A32A' }}>
                 {String(currentFeature + 1).padStart(2, '0')}
               </div>
               <h3 className="text-xl font-bold text-gray-900 mb-3">
@@ -465,11 +529,12 @@ function HomeMobile() {
                 <button
                   key={index}
                   onClick={() => setCurrentFeature(index)}
-                  className={`w-10 h-10 rounded-full flex items-center justify-center font-semibold transition-all text-sm ${
-                    index === currentFeature
-                      ? 'bg-orange-600 text-white'
-                      : 'bg-gray-200 text-gray-600 hover:bg-gray-300'
-                  }`}
+                    className={`w-10 h-10 rounded-full flex items-center justify-center font-semibold transition-all text-sm ${
+                      index === currentFeature
+                        ? 'text-white'
+                        : 'bg-gray-200 text-gray-600 hover:bg-gray-300'
+                    }`}
+                    style={index === currentFeature ? { backgroundColor: '#F6A32A' } : {}}
                 >
                   {String(index + 1).padStart(2, '0')}
                 </button>
@@ -479,7 +544,8 @@ function HomeMobile() {
             <div className="flex items-center justify-center space-x-4">
               <button
                 onClick={() => setCurrentFeature((prev) => (prev === 0 ? features.length - 1 : prev - 1))}
-                className="w-12 h-12 rounded-full bg-orange-600 text-white flex items-center justify-center hover:bg-orange-700 transition-colors shadow-lg"
+                className="w-12 h-12 rounded-full text-white flex items-center justify-center transition-colors shadow-lg hover:opacity-90"
+                style={{ backgroundColor: '#F6A32A' }}
               >
                 <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
@@ -487,7 +553,8 @@ function HomeMobile() {
               </button>
               <button
                 onClick={() => setCurrentFeature((prev) => (prev === features.length - 1 ? 0 : prev + 1))}
-                className="w-12 h-12 rounded-full bg-orange-600 text-white flex items-center justify-center hover:bg-orange-700 transition-colors shadow-lg"
+                className="w-12 h-12 rounded-full text-white flex items-center justify-center transition-colors shadow-lg hover:opacity-90"
+                style={{ backgroundColor: '#F6A32A' }}
               >
                 <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
@@ -520,12 +587,12 @@ function HomeMobile() {
               <h4 className="font-bold mb-3 text-sm">Contato</h4>
               <ul className="space-y-2 text-sm text-gray-400">
                 <li>
-                  <a href="mailto:agenciaadventureturismo@gmail.com" className="hover:text-orange-500 transition-colors">
+                  <a href="mailto:agenciaadventureturismo@gmail.com" className="transition-colors" style={{ color: '#F6A32A' }} onMouseEnter={(e) => e.currentTarget.style.color = '#F6A32A'} onMouseLeave={(e) => e.currentTarget.style.color = '#F6A32A'}>
                     agenciaadventureturismo@gmail.com
                   </a>
                 </li>
                 <li>
-                  <a href="tel:+5588996629893" className="hover:text-orange-500 transition-colors">
+                  <a href="tel:+5588996629893" className="transition-colors" style={{ color: '#F6A32A' }} onMouseEnter={(e) => e.currentTarget.style.color = '#F6A32A'} onMouseLeave={(e) => e.currentTarget.style.color = '#F6A32A'}>
                     (88) 9 9662-9893
                   </a>
                 </li>
@@ -534,7 +601,10 @@ function HomeMobile() {
                     href="https://www.facebook.com/people/Ag%C3%AAncia-Soumaisadventure/61562710636690/?ref=_xav_ig_profile_page_web#" 
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="hover:text-orange-500 transition-colors"
+                    className="transition-colors"
+                    style={{ color: '#F6A32A' }}
+                    onMouseEnter={(e) => e.currentTarget.style.color = '#F6A32A'}
+                    onMouseLeave={(e) => e.currentTarget.style.color = '#F6A32A'}
                     aria-label="Facebook"
                   >
                     <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
@@ -545,7 +615,10 @@ function HomeMobile() {
                     href="https://www.instagram.com/soumaisadventure?igsh=bDRkaDNkdHUwZmMy" 
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="hover:text-orange-500 transition-colors"
+                    className="transition-colors"
+                    style={{ color: '#F6A32A' }}
+                    onMouseEnter={(e) => e.currentTarget.style.color = '#F6A32A'}
+                    onMouseLeave={(e) => e.currentTarget.style.color = '#F6A32A'}
                     aria-label="Instagram"
                   >
                     <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">

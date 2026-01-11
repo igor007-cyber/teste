@@ -22,6 +22,7 @@ const { errorHandler, notFound } = require('./middlewares/errorHandler');
 
 const app = express();
 const PORT = process.env.PORT || 3001;
+const path = require('path');
 
 // Middlewares
 app.use(cors({
@@ -30,6 +31,9 @@ app.use(cors({
 }));
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
+
+// Servir arquivos estáticos da pasta uploads
+app.use('/uploads', express.static(path.join(__dirname, '../uploads')));
 
 // Rotas
 app.use('/api', routes);

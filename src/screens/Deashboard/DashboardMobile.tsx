@@ -176,13 +176,13 @@ function DashboardMobile() {
 
   return (
     <div className="min-h-screen bg-gray-50">
-      <header className="bg-white shadow-sm border-b border-gray-200">
+      <header className="shadow-sm" style={{ backgroundColor: '#F6A32A' }}>
         <div className="px-4">
           <div className="flex items-center justify-between h-14">
             <div className="flex items-center space-x-2">
               <button
                 onClick={() => setSidebarOpen(true)}
-                className="p-2 rounded-lg text-gray-700 hover:bg-gray-100"
+                className="p-2 rounded-lg text-white hover:bg-white/20"
               >
                 <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
@@ -193,7 +193,7 @@ function DashboardMobile() {
                 alt="SouMaisAdventure Logo" 
                 className="h-8 w-auto"
               />
-              <h1 className="text-base font-bold text-gray-900">SouMaisAdventure</h1>
+              <h1 className="text-base font-bold text-white">SouMaisAdventure</h1>
             </div>
           </div>
         </div>
@@ -213,7 +213,7 @@ function DashboardMobile() {
           }`}
         >
           <div className="flex flex-col h-full">
-            <div className="flex items-center justify-between p-3 border-b border-gray-200 bg-orange-50">
+            <div className="flex items-center justify-between p-3 border-b border-gray-200" style={{ backgroundColor: '#F6A32A20' }}>
               <div className="flex items-center space-x-2">
                 <img 
                   src="https://i.imgur.com/XXzBfGw.png" 
@@ -243,9 +243,10 @@ function DashboardMobile() {
                 }}
                 className={`w-full flex items-center space-x-2 px-3 py-2 rounded-lg transition-colors text-sm ${
                   activeMenu === 'analise'
-                    ? 'bg-orange-50 text-orange-600 font-medium'
+                    ? 'font-medium'
                     : 'text-gray-700 hover:bg-gray-50'
                 }`}
+                style={activeMenu === 'analise' ? { backgroundColor: '#F6A32A20', color: '#F6A32A' } : {}}
               >
                 <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
@@ -259,9 +260,10 @@ function DashboardMobile() {
                 }}
                 className={`w-full flex items-center space-x-2 px-3 py-2 rounded-lg transition-colors text-sm ${
                   activeMenu === 'clientes'
-                    ? 'bg-orange-50 text-orange-600 font-medium'
+                    ? 'font-medium'
                     : 'text-gray-700 hover:bg-gray-50'
                 }`}
+                style={activeMenu === 'clientes' ? { backgroundColor: '#F6A32A20', color: '#F6A32A' } : {}}
               >
                 <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" />
@@ -273,7 +275,8 @@ function DashboardMobile() {
             <div className="p-3 border-t border-gray-200">
               <button
                 onClick={handleLogout}
-                className="w-full px-3 py-2 bg-orange-600 hover:bg-orange-700 text-white rounded-lg transition-colors font-medium flex items-center justify-center space-x-2 text-sm"
+                className="w-full px-3 py-2 text-white rounded-lg transition-colors font-medium flex items-center justify-center space-x-2 text-sm hover:opacity-90"
+                style={{ backgroundColor: '#F6A32A' }}
               >
                 <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
@@ -297,9 +300,10 @@ function DashboardMobile() {
                   onClick={() => setPeriodo('dia')}
                   className={`px-4 py-2 rounded-lg font-medium transition-colors text-sm whitespace-nowrap ${
                     periodo === 'dia'
-                      ? 'bg-orange-600 text-white'
+                      ? 'text-white'
                       : 'bg-white text-gray-700 hover:bg-gray-50 border border-gray-200'
                   }`}
+                  style={periodo === 'dia' ? { backgroundColor: '#F6A32A' } : {}}
                 >
                   Dia
                 </button>
@@ -307,9 +311,10 @@ function DashboardMobile() {
                   onClick={() => setPeriodo('semana')}
                   className={`px-4 py-2 rounded-lg font-medium transition-colors text-sm whitespace-nowrap ${
                     periodo === 'semana'
-                      ? 'bg-orange-600 text-white'
+                      ? 'text-white'
                       : 'bg-white text-gray-700 hover:bg-gray-50 border border-gray-200'
                   }`}
+                  style={periodo === 'semana' ? { backgroundColor: '#F6A32A' } : {}}
                 >
                   Semana
                 </button>
@@ -317,9 +322,10 @@ function DashboardMobile() {
                   onClick={() => setPeriodo('mes')}
                   className={`px-4 py-2 rounded-lg font-medium transition-colors text-sm whitespace-nowrap ${
                     periodo === 'mes'
-                      ? 'bg-orange-600 text-white'
+                      ? 'text-white'
                       : 'bg-white text-gray-700 hover:bg-gray-50 border border-gray-200'
                   }`}
+                  style={periodo === 'mes' ? { backgroundColor: '#F6A32A' } : {}}
                 >
                   Mês
                 </button>
@@ -365,7 +371,9 @@ function DashboardMobile() {
                       setSearchTerm(e.target.value)
                       setPage(1)
                     }}
-                    className="w-full px-3 py-2 pl-9 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-500 text-sm"
+                    className="w-full px-3 py-2 pl-9 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 text-sm"
+                    onFocus={(e) => e.currentTarget.style.borderColor = '#F6A32A'}
+                    onBlur={(e) => e.currentTarget.style.borderColor = '#gray-300'}
                   />
                   <svg
                     className="absolute left-2 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400"

@@ -26,6 +26,45 @@ interface DadosGrafico {
   quantidade: number
 }
 
+interface Parada {
+  id?: number
+  nome: string
+  descricao?: string
+  ordem?: number
+}
+
+interface Midia {
+  id?: number
+  url: string
+  tipo: 'foto' | 'video'
+  ordem?: number
+}
+
+interface Postagem {
+  id: number
+  titulo: string
+  data_inicio: string
+  data_fim: string
+  observacoes?: string | null
+  valor?: number | null
+  importante: boolean
+  paradas?: Parada[]
+  midias?: Midia[]
+  created_at: string
+  updated_at?: string
+}
+
+interface PostagemCreate {
+  titulo: string
+  data_inicio: string
+  data_fim: string
+  observacoes?: string
+  valor?: number
+  importante?: boolean
+  paradas?: Parada[]
+  midias?: Midia[]
+}
+
 // Função para fazer requisições
 async function request<T>(
   endpoint: string,
@@ -111,5 +150,70 @@ export const adminAPI = {
 
   getCadastrosPorPeriodo: (periodo: 'dia' | 'semana' | 'mes') => 
     request<{ success: boolean; data: DadosGrafico[] }>(`/admin/cadastros/${periodo}`),
+}
+
+// API de Postagens
+export const postagemAPI = {
+  listarPostagens: (params?: { page?: number; limit?: number; search?: string; importante?: boolean }) => {
+    const query = new URLSearchParams()
+    if (params?.page) query.append('page', params.page.toString())
+    if (params?.limit) query.append('limit', params.limit.toString())
+    if (params?.search) query.append('search', params.search)
+    if (params?.importante !== undefined) query.append('importante', params.importante.toString())
+    
+    return request<{ success: boolean; data: { postagens: Postagem[]; pagination: Pagination } }>(`/admin/postagens?${query.toString()}`)
+  },
+
+  obterPostagem: (id: number) => 
+    request<{ success: boolean; data: { postagem: Postagem } }>(`/admin/postagens/${id}`),
+
+  criarPostagem: (data: PostagemCreate) => 
+    request<{ success: boolean; message: string; data: { postagem: Postagem } }>('/admin/postagens', {
+      method: 'POST',
+      body: JSON.stringify(data),
+    }),
+
+  atualizarPostagem: (id: number, data: Partial<PostagemCreate>) => 
+    request<{ success: boolean; message: string; data: { postagem: Postagem } }>(`/admin/postagens/${id}`, {
+      method: 'PUT',
+      body: JSON.stringify(data),
+    }),
+
+  deletarPostagem: (id: number) => 
+    request<{ success: boolean; message: string }>(`/admin/postagens/${id}`, {
+      method: 'DELETE',
+    }),
+}
+
+// API de Upload
+export const uploadAPI = {
+  uploadFile: async (file: File): Promise<{ success: boolean; data: { url: string; filename: string; originalName: string; size: number; tipo: 'foto' | 'video' } }> => {
+    const token = localStorage.getItem('token')
+    
+    const formData = new FormData()
+    formData.append('file', file)
+
+    const response = await fetch(`${API_URL}/admin/upload`, {
+      method: 'POST',
+      headers: {
+        ...(token && { Authorization: `Bearer ${token}` }),
+      },
+      body: formData,
+    })
+
+    if (!response.ok) {
+      let error
+      try {
+        error = await response.json()
+      } catch (e) {
+        throw new Error(`Erro ${response.status}: ${response.statusText}`)
+      }
+      
+      const errorMessage = error.message || error.error || `Erro ${response.status}: ${response.statusText}`
+      throw new Error(errorMessage)
+    }
+
+    return response.json()
+  },
 }
 

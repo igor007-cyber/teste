@@ -208,7 +208,16 @@ function Login() {
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full bg-blue-600 hover:bg-blue-700 disabled:bg-blue-400 disabled:cursor-not-allowed text-white font-semibold py-3 px-6 rounded-lg transition-all duration-300 shadow-lg hover:shadow-xl transform hover:scale-[1.02]"
+                className="w-full disabled:cursor-not-allowed text-white font-semibold py-3 px-6 rounded-lg transition-all duration-300 shadow-lg hover:shadow-xl transform hover:scale-[1.02] hover:opacity-90"
+                style={{ backgroundColor: '#0080C0' }}
+                onMouseEnter={(e) => {
+                  if (!e.currentTarget.disabled) return;
+                  e.currentTarget.style.opacity = '0.9';
+                }}
+                onMouseLeave={(e) => {
+                  if (!e.currentTarget.disabled) return;
+                  e.currentTarget.style.opacity = '1';
+                }}
               >
                 {loading ? 'Entrando...' : 'SIGN IN'}
               </button>

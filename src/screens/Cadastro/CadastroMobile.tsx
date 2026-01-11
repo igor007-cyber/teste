@@ -338,7 +338,8 @@ function CadastroMobile() {
             <button
               type="submit"
               disabled={loading}
-              className="w-full bg-green-600 hover:bg-green-700 disabled:bg-green-400 disabled:cursor-not-allowed text-white font-semibold py-3 px-6 rounded-lg transition-all duration-300 shadow-lg mt-4"
+              className="w-full disabled:cursor-not-allowed text-white font-semibold py-3 px-6 rounded-lg transition-all duration-300 shadow-lg mt-4 hover:opacity-90"
+              style={{ backgroundColor: '#90C044' }}
             >
               {loading ? 'Cadastrando...' : 'CADASTRAR'}
             </button>
