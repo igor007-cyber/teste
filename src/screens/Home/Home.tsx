@@ -10,6 +10,70 @@ function Home() {
   const [isMobile, setIsMobile] = useState(false)
   const [currentFeature, setCurrentFeature] = useState(0)
   const [currentImageIndex, setCurrentImageIndex] = useState(0)
+  const [currentVideoIndex, setCurrentVideoIndex] = useState(0)
+  
+  // Imagens para a seção "SouMaisAdventure é"
+  const featureImages = [
+    'https://www.enervon.co.id/uploads/article/2023/05/22/c0d75391f0d5.jpg',
+    'https://img.freepik.com/fotos-gratis/cachorro-brincando-na-praia_611712-913.jpg',
+    'https://d39l2hkdp2esp1.cloudfront.net/img/photo/141572/141572_00_2x.jpg?20180317085031',
+    'https://www.sanghafte.se/wp-content/uploads/2025/04/roliga-lekar-i-bilen-for-hela-familjen.jpg',
+    'https://es360.com.br/wp-content/uploads/2022/06/WhatsApp-Image-2022-06-02-at-13.28.56-1000x600.jpeg'
+  ]
+  
+  // Vídeos para a seção "Experiências reais"
+  const videos = [
+    {
+      id: 1,
+      url: 'https://www.youtube.com/embed/AMC-zCVzXpQ',
+      title: 'Aventura em Iguatu – Rope Jump',
+      description: 'Emoção garantida com o grupo da SouMais Adventure em um dos passeios radicais mais buscados.'
+    },
+    {
+      id: 2,
+      url: 'https://www.youtube.com/embed/MTaFLDQUHkM',
+      title: 'Passeio em Grupo – Litoral Nordestino',
+      description: 'Registro de uma viagem organizada com transporte, guia e tempo livre para curtir o destino.'
+    },
+    {
+      id: 3,
+      url: 'https://www.youtube.com/embed/y4uGygQ7aTA',
+      title: 'Momentos inesquecíveis',
+      description: 'Vídeo cheio de boas memórias, sorrisos e paisagens incríveis para guardar pra sempre.'
+    },
+    {
+      id: 4,
+      url: 'https://www.youtube.com/embed/qQE_k0SNdZo',
+      title: 'Tour pelas praias',
+      description: 'Aquele passeio completão, passando por vários pontos turísticos em um único dia.'
+    },
+    {
+      id: 5,
+      url: 'https://www.youtube.com/embed/HFqPKwcauO4',
+      title: 'Day Use & Conforto',
+      description: 'Piscinas, lazer e muita tranquilidade para relaxar após os passeios.'
+    },
+    {
+      id: 6,
+      url: 'https://www.youtube.com/embed/rgW9L-yGtMY',
+      title: 'Réveillon em Pipa – RN',
+      description: 'Uma virada inesquecível com praia, música e toda organização da SouMais Adventure.'
+    }
+  ]
+  
+  // Função para navegar para o próximo conjunto de vídeos
+  const nextVideos = () => {
+    const videosPerPage = isMobile ? 1 : 3
+    const maxIndex = Math.max(0, videos.length - videosPerPage)
+    setCurrentVideoIndex((prev) => (prev >= maxIndex ? 0 : prev + 1))
+  }
+  
+  // Função para navegar para o conjunto anterior de vídeos
+  const prevVideos = () => {
+    const videosPerPage = isMobile ? 1 : 3
+    const maxIndex = Math.max(0, videos.length - videosPerPage)
+    setCurrentVideoIndex((prev) => (prev <= 0 ? maxIndex : prev - 1))
+  }
   
   // Refs para animações
   const headerRef = useRef<HTMLElement>(null)
@@ -331,6 +395,108 @@ function Home() {
         </div>
       </section>
 
+
+      {/* Viagens do Mês Section */}
+      <section className="w-full py-20 bg-white">
+        <div className="w-full max-w-[1920px] mx-auto px-4">
+          <div className="text-center mb-12">
+            <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-4">
+              Viagens deste Mês
+            </h2>
+            <p className="text-lg md:text-xl text-gray-600 max-w-3xl mx-auto leading-relaxed">
+              Confira nossas aventuras programadas para este mês! Destinos incríveis esperando por você.
+            </p>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            {/* Viagem 1 */}
+            <div className="bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-2xl transition-shadow group">
+              <div className="h-64 overflow-hidden">
+                <img
+                  src="https://tse4.mm.bing.net/th/id/OIP.3RFYKpLKB4f2B2Il9-D4jAHaDt?rs=1&pid=ImgDetMain&o=7&rm=3"
+                  alt="Praia de Canoa Quebrada"
+                  className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300"
+                />
+              </div>
+              <div className="p-6">
+                <h3 className="text-xl font-bold text-gray-900 mb-2">Praia de Canoa Quebrada</h3>
+                <p className="text-gray-600 text-sm mb-3">
+                  <span className="font-semibold">Local:</span> Ceará, Brasil
+                </p>
+                <p className="text-gray-600 leading-relaxed">
+                  Uma das praias mais famosas do litoral cearense, com dunas, falésias coloridas e um pôr do sol inesquecível. Aventura e relaxamento em um só lugar!
+                </p>
+              </div>
+            </div>
+
+            {/* Viagem 2 */}
+            <div className="bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-2xl transition-shadow group">
+              <div className="h-64 overflow-hidden">
+                <img
+                  src="https://blog.maxmilhas.com.br/wp-content/uploads/2020/02/shutterstock_527144620-1536x1024.jpg"
+                  alt="Chapada Diamantina"
+                  className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300"
+                />
+              </div>
+              <div className="p-6">
+                <h3 className="text-xl font-bold text-gray-900 mb-2">Chapada Diamantina</h3>
+                <p className="text-gray-600 text-sm mb-3">
+                  <span className="font-semibold">Local:</span> Bahia, Brasil
+                </p>
+                <p className="text-gray-600 leading-relaxed">
+                  Paraíso para os amantes de trilhas e cachoeiras. Paisagens deslumbrantes, grutas misteriosas e uma natureza exuberante te esperam nesta aventura única!
+                </p>
+              </div>
+              
+            </div>
+
+            {/* Viagem 3 */}
+            <div className="bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-2xl transition-shadow group">
+              <div className="h-64 overflow-hidden">
+                <img
+                  src="https://images.pexels.com/photos/1007901/pexels-photo-1007901.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2"
+                  alt="Fernando de Noronha"
+                  className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300"
+                />
+              </div>
+              <div className="p-6">
+                <h3 className="text-xl font-bold text-gray-900 mb-2">Fernando de Noronha</h3>
+                <p className="text-gray-600 text-sm mb-3">
+                  <span className="font-semibold">Local:</span> Pernambuco, Brasil
+                </p>
+                <p className="text-gray-600 leading-relaxed">
+                  O arquipélago mais desejado do Brasil! Águas cristalinas, vida marinha abundante e praias paradisíacas. Uma experiência única de mergulho e contato com a natureza.
+                </p>
+              </div>
+            </div>
+
+            {/* Viagem 4 */}
+            <div className="bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-2xl transition-shadow group">
+              <div className="h-64 overflow-hidden">
+                <img
+                  src="https://tolongedecasa.com/wp-content/uploads/2015/07/8-destinos-para-come%C3%A7ar-uma-viagem-9.jpg"
+                  alt="Lençóis Maranhenses"
+                  className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300"
+                />
+              </div>
+              <div className="p-6">
+                <h3 className="text-xl font-bold text-gray-900 mb-2">Lençóis Maranhenses</h3>
+                <p className="text-gray-600 text-sm mb-3">
+                  <span className="font-semibold">Local:</span> Maranhão, Brasil
+                </p>
+                <p className="text-gray-600 leading-relaxed">
+                  Um verdadeiro deserto com lagoas de água doce! Paisagem única no mundo, com dunas brancas e lagoas azuis que formam um cenário de tirar o fôlego.
+                </p>
+              </div>
+            </div>
+          </div>
+          <div className="text-center mt-12">
+            <button className="bg-gradient-to-r from-orange-500 to-orange-600 text-white px-8 py-4 rounded-lg text-lg font-bold hover:from-orange-600 hover:to-orange-700 transition-all shadow-lg hover:shadow-xl">
+              CONHECER PROGRAMAÇÃO
+            </button>
+          </div>
+        </div>
+      </section>
+
       {/* Vídeos Section */}
       <section className="w-full py-16 bg-gradient-to-b from-white to-gray-50">
         <div className="w-full max-w-[1920px] mx-auto px-4">
@@ -342,219 +508,83 @@ function Home() {
               Veja como foram alguns dos nossos passeios! Aventura, diversão e paisagens incríveis. Aqui você sente um pouco do clima dos nossos grupos e dos destinos que visitamos.
             </p>
           </div>
-          <div ref={metricsRef} className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {/* VIDEO 1 */}
-            <div className="w-full rounded-2xl overflow-hidden shadow-lg">
-              <iframe
-                width="100%"
-                height="350"
-                src="https://www.youtube.com/embed/AMC-zCVzXpQ"
-                title="Rapel Friends - Rope Jump - Iguatu - Sou mais Adventure"
-                frameBorder="0"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                referrerPolicy="strict-origin-when-cross-origin"
-                allowFullScreen
-                className="w-full"
-              ></iframe>
-              <div className="p-4 bg-white">
-                <h3 className="font-semibold text-lg text-gray-900">Aventura em Iguatu – Rope Jump</h3>
-                <p className="text-gray-600 text-sm mt-1">
-                  Emoção garantida com o grupo da SouMais Adventure em um dos passeios radicais mais buscados.
-                </p>
+          
+          {/* Carrossel de Vídeos */}
+          <div ref={metricsRef} className="relative">
+            <div className="overflow-hidden">
+              <div 
+                className="flex transition-transform duration-500 ease-in-out"
+                style={{ transform: `translateX(-${currentVideoIndex * (100 / 3)}%)` }}
+              >
+                {videos.map((video) => (
+                  <div 
+                    key={video.id} 
+                    className="w-1/3 flex-shrink-0 px-3"
+                  >
+                    <div className="w-full rounded-2xl overflow-hidden shadow-lg">
+                      <iframe
+                        width="100%"
+                        height="350"
+                        src={video.url}
+                        title={video.title}
+                        frameBorder="0"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                        referrerPolicy="strict-origin-when-cross-origin"
+                        allowFullScreen
+                        className="w-full"
+                      ></iframe>
+                      <div className="p-4 bg-white">
+                        <h3 className="font-semibold text-lg text-gray-900">{video.title}</h3>
+                        <p className="text-gray-600 text-sm mt-1">
+                          {video.description}
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                ))}
               </div>
             </div>
-
-            {/* VIDEO 2 */}
-            <div className="w-full rounded-2xl overflow-hidden shadow-lg">
-              <iframe
-                width="100%"
-                height="350"
-                src="https://www.youtube.com/embed/MTaFLDQUHkM"
-                title="Passeio SouMais Adventure"
-                frameBorder="0"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                referrerPolicy="strict-origin-when-cross-origin"
-                allowFullScreen
-                className="w-full"
-              ></iframe>
-              <div className="p-4 bg-white">
-                <h3 className="font-semibold text-lg text-gray-900">Passeio em Grupo – Litoral Nordestino</h3>
-                <p className="text-gray-600 text-sm mt-1">
-                  Registro de uma viagem organizada com transporte, guia e tempo livre para curtir o destino.
-                </p>
-              </div>
-            </div>
-
-            {/* VIDEO 3 */}
-            <div className="w-full rounded-2xl overflow-hidden shadow-lg">
-              <iframe
-                width="100%"
-                height="350"
-                src="https://www.youtube.com/embed/y4uGygQ7aTA"
-                title="Passeio SouMais Adventure"
-                frameBorder="0"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                referrerPolicy="strict-origin-when-cross-origin"
-                allowFullScreen
-                className="w-full"
-              ></iframe>
-              <div className="p-4 bg-white">
-                <h3 className="font-semibold text-lg text-gray-900">Momentos inesquecíveis</h3>
-                <p className="text-gray-600 text-sm mt-1">
-                  Vídeo cheio de boas memórias, sorrisos e paisagens incríveis para guardar pra sempre.
-                </p>
-              </div>
-            </div>
-
-            {/* VIDEO 4 */}
-            <div className="w-full rounded-2xl overflow-hidden shadow-lg">
-              <iframe
-                width="100%"
-                height="350"
-                src="https://www.youtube.com/embed/qQE_k0SNdZo"
-                title="Passeio litoral SouMais Adventure"
-                frameBorder="0"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                referrerPolicy="strict-origin-when-cross-origin"
-                allowFullScreen
-                className="w-full"
-              ></iframe>
-              <div className="p-4 bg-white">
-                <h3 className="font-semibold text-lg text-gray-900">Tour pelas praias</h3>
-                <p className="text-gray-600 text-sm mt-1">
-                  Aquele passeio completão, passando por vários pontos turísticos em um único dia.
-                </p>
-              </div>
-            </div>
-
-            {/* VIDEO 5 */}
-            <div className="w-full rounded-2xl overflow-hidden shadow-lg">
-              <iframe
-                width="100%"
-                height="350"
-                src="https://www.youtube.com/embed/HFqPKwcauO4"
-                title="Resort e Day Use SouMais Adventure"
-                frameBorder="0"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                referrerPolicy="strict-origin-when-cross-origin"
-                allowFullScreen
-                className="w-full"
-              ></iframe>
-              <div className="p-4 bg-white">
-                <h3 className="font-semibold text-lg text-gray-900">Day Use & Conforto</h3>
-                <p className="text-gray-600 text-sm mt-1">
-                  Piscinas, lazer e muita tranquilidade para relaxar após os passeios.
-                </p>
-              </div>
-            </div>
-
-            {/* VIDEO 6 */}
-            <div className="w-full rounded-2xl overflow-hidden shadow-lg">
-              <iframe
-                width="100%"
-                height="350"
-                src="https://www.youtube.com/embed/rgW9L-yGtMY"
-                title="Réveillon em Pipa - SouMais Adventure"
-                frameBorder="0"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                referrerPolicy="strict-origin-when-cross-origin"
-                allowFullScreen
-                className="w-full"
-              ></iframe>
-              <div className="p-4 bg-white">
-                <h3 className="font-semibold text-lg text-gray-900">Réveillon em Pipa – RN</h3>
-                <p className="text-gray-600 text-sm mt-1">
-                  Uma virada inesquecível com praia, música e toda organização da SouMais Adventure.
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* What Awaits You Section */}
-      <section className="w-full py-20 bg-white">
-        <div className="w-full max-w-[1920px] mx-auto px-4">
-          <h2 ref={sectionTitleRef} className="text-4xl md:text-5xl font-bold text-gray-900 mb-12 text-center">
-            O que te espera nesta aventura
-          </h2>
-          <div ref={cardsRef} className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
-            {/* Card 1 */}
-            <div className="bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-2xl transition-shadow group">
-              <div className="h-48 bg-gradient-to-br from-amber-100 to-amber-200 relative overflow-hidden">
-                <div className="absolute inset-0 flex items-center justify-center">
-                  <svg className="w-24 h-24 text-amber-600 opacity-50" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
-                  </svg>
-                </div>
-              </div>
-              <div className="p-6">
-                <h3 className="text-xl font-bold text-gray-900 mb-3">Culturas Locais</h3>
-                <p className="text-gray-600 leading-relaxed">
-                  Conheça comunidades tradicionais, experimente comidas autênticas e viva o dia a dia de culturas fascinantes ao redor do mundo.
-                </p>
-              </div>
-            </div>
-
-            {/* Card 2 */}
-            <div className="bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-2xl transition-shadow group">
-              <div className="h-48 bg-gradient-to-br from-orange-100 to-orange-200 relative overflow-hidden">
-                <div className="absolute inset-0 flex items-center justify-center">
-                  <svg className="w-24 h-24 text-orange-600 opacity-50" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
-                  </svg>
-                </div>
-              </div>
-              <div className="p-6">
-                <h3 className="text-xl font-bold text-gray-900 mb-3">Aventuras Radicais</h3>
-                <p className="text-gray-600 leading-relaxed">
-                  Trilhas desafiadoras, esportes radicais e atividades emocionantes que vão acelerar seu coração e criar memórias inesquecíveis.
-                </p>
-              </div>
-            </div>
-
-            {/* Card 3 */}
-            <div className="bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-2xl transition-shadow group">
-              <div className="h-48 bg-gradient-to-br from-blue-100 to-blue-200 relative overflow-hidden">
-                <div className="absolute inset-0 flex items-center justify-center">
-                  <svg className="w-24 h-24 text-blue-600 opacity-50" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 002 2h2.945M11 3.055V5a2 2 0 002 2h1a2 2 0 002 2 2 2 0 002 2h2.945M15 12.945V15a2 2 0 01-2 2h-1a2 2 0 01-2-2 2 2 0 00-2-2H5.055M12 3.055V5a2 2 0 012 2v1a2 2 0 01-2 2 2 2 0 00-2 2H5.055" />
-                  </svg>
-                </div>
-              </div>
-              <div className="p-6">
-                <h3 className="text-xl font-bold text-gray-900 mb-3">Paisagens Únicas</h3>
-                <p className="text-gray-600 leading-relaxed">
-                  Explore lugares de tirar o fôlego, desde montanhas majestosas até praias paradisíacas, cada uma com sua beleza única.
-                </p>
-              </div>
-            </div>
-
-            {/* Card 4 */}
-            <div className="bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-2xl transition-shadow group">
-              <div className="h-48 bg-gradient-to-br from-green-100 to-green-200 relative overflow-hidden">
-                <div className="absolute inset-0 flex items-center justify-center">
-                  <svg className="w-24 h-24 text-green-600 opacity-50" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
-                  </svg>
-                </div>
-              </div>
-              <div className="p-6">
-                <h3 className="text-xl font-bold text-gray-900 mb-3">Conexões Genuínas</h3>
-                <p className="text-gray-600 leading-relaxed">
-                  Faça amigos para a vida toda, compartilhe experiências incríveis e crie laços que vão além da viagem.
-                </p>
-              </div>
-            </div>
-          </div>
-          <div className="text-center">
-            <button className="bg-gradient-to-r from-orange-500 to-orange-600 text-white px-8 py-4 rounded-lg text-lg font-bold hover:from-orange-600 hover:to-orange-700 transition-all shadow-lg hover:shadow-xl">
-              CONHECER PROGRAMAÇÃO
+            
+            {/* Setas de Navegação */}
+            <button
+              onClick={prevVideos}
+              className="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-4 w-12 h-12 rounded-full bg-white shadow-lg flex items-center justify-center hover:bg-gray-50 transition-colors z-10"
+              aria-label="Vídeo anterior"
+            >
+              <svg className="w-6 h-6 text-gray-800" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
+              </svg>
             </button>
+            <button
+              onClick={nextVideos}
+              className="absolute right-0 top-1/2 -translate-y-1/2 translate-x-4 w-12 h-12 rounded-full bg-white shadow-lg flex items-center justify-center hover:bg-gray-50 transition-colors z-10"
+              aria-label="Próximo vídeo"
+            >
+              <svg className="w-6 h-6 text-gray-800" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+              </svg>
+            </button>
+            
+            {/* Indicadores de posição */}
+            <div className="flex justify-center mt-8 space-x-2">
+              {Array.from({ length: Math.ceil(videos.length / (isMobile ? 1 : 3)) }).map((_, index) => (
+                <button
+                  key={index}
+                  onClick={() => setCurrentVideoIndex(index)}
+                  className={`w-3 h-3 rounded-full transition-all ${
+                    Math.floor(currentVideoIndex) === index
+                      ? 'bg-orange-500 w-8'
+                      : 'bg-gray-300 hover:bg-gray-400'
+                  }`}
+                  aria-label={`Ir para slide ${index + 1}`}
+                />
+              ))}
+            </div>
           </div>
         </div>
       </section>
 
+     
       {/* SouMaisAdventure Is Section */}
       <section ref={featureSectionRef} className="w-full py-20 bg-gradient-to-b from-gray-50 to-white">
         <div className="w-full max-w-[1920px] mx-auto px-4">
@@ -616,134 +646,23 @@ function Home() {
               </div>
             </div>
 
-            {/* Vídeos do YouTube */}
+            {/* Imagens da seção */}
             <div className="w-full">
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                {/* VIDEO 1 */}
-                <div className="w-full rounded-2xl overflow-hidden shadow-lg">
-                  <iframe
-                    width="100%"
-                    height="350"
-                    src="https://www.youtube.com/embed/AMC-zCVzXpQ"
-                    title="Rapel Friends - Rope Jump - Iguatu - Sou mais Adventure"
-                    frameBorder="0"
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                    referrerPolicy="strict-origin-when-cross-origin"
-                    allowFullScreen
-                    className="w-full"
-                  ></iframe>
-                  <div className="p-4 bg-white">
-                    <h3 className="font-semibold text-lg text-gray-900">Aventura em Iguatu – Rope Jump</h3>
-                    <p className="text-gray-600 text-sm mt-1">
-                      Emoção garantida com o grupo da SouMais Adventure em um dos passeios radicais mais buscados.
-                    </p>
+              <div className="relative w-full h-[600px] rounded-2xl overflow-hidden shadow-lg">
+                {featureImages.map((image, index) => (
+                  <div
+                    key={index}
+                    className={`absolute inset-0 transition-opacity duration-500 ${
+                      index === currentFeature ? 'opacity-100' : 'opacity-0'
+                    }`}
+                  >
+                    <img
+                      src={image}
+                      alt={features[currentFeature].title}
+                      className="w-full h-full object-cover"
+                    />
                   </div>
-                </div>
-
-                {/* VIDEO 2 */}
-                <div className="w-full rounded-2xl overflow-hidden shadow-lg">
-                  <iframe
-                    width="100%"
-                    height="350"
-                    src="https://www.youtube.com/embed/MTaFLDQUHkM"
-                    title="Passeio SouMais Adventure"
-                    frameBorder="0"
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                    referrerPolicy="strict-origin-when-cross-origin"
-                    allowFullScreen
-                    className="w-full"
-                  ></iframe>
-                  <div className="p-4 bg-white">
-                    <h3 className="font-semibold text-lg text-gray-900">Passeio em Grupo – Litoral Nordestino</h3>
-                    <p className="text-gray-600 text-sm mt-1">
-                      Registro de uma viagem organizada com transporte, guia e tempo livre para curtir o destino.
-                    </p>
-                  </div>
-                </div>
-
-                {/* VIDEO 3 */}
-                <div className="w-full rounded-2xl overflow-hidden shadow-lg">
-                  <iframe
-                    width="100%"
-                    height="350"
-                    src="https://www.youtube.com/embed/y4uGygQ7aTA"
-                    title="Passeio SouMais Adventure"
-                    frameBorder="0"
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                    referrerPolicy="strict-origin-when-cross-origin"
-                    allowFullScreen
-                    className="w-full"
-                  ></iframe>
-                  <div className="p-4 bg-white">
-                    <h3 className="font-semibold text-lg text-gray-900">Momentos inesquecíveis</h3>
-                    <p className="text-gray-600 text-sm mt-1">
-                      Vídeo cheio de boas memórias, sorrisos e paisagens incríveis para guardar pra sempre.
-                    </p>
-                  </div>
-                </div>
-
-                {/* VIDEO 4 */}
-                <div className="w-full rounded-2xl overflow-hidden shadow-lg">
-                  <iframe
-                    width="100%"
-                    height="350"
-                    src="https://www.youtube.com/embed/qQE_k0SNdZo"
-                    title="Passeio litoral SouMais Adventure"
-                    frameBorder="0"
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                    referrerPolicy="strict-origin-when-cross-origin"
-                    allowFullScreen
-                    className="w-full"
-                  ></iframe>
-                  <div className="p-4 bg-white">
-                    <h3 className="font-semibold text-lg text-gray-900">Tour pelas praias</h3>
-                    <p className="text-gray-600 text-sm mt-1">
-                      Aquele passeio completão, passando por vários pontos turísticos em um único dia.
-                    </p>
-                  </div>
-                </div>
-
-                {/* VIDEO 5 */}
-                <div className="w-full rounded-2xl overflow-hidden shadow-lg">
-                  <iframe
-                    width="100%"
-                    height="350"
-                    src="https://www.youtube.com/embed/HFqPKwcauO4"
-                    title="Resort e Day Use SouMais Adventure"
-                    frameBorder="0"
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                    referrerPolicy="strict-origin-when-cross-origin"
-                    allowFullScreen
-                    className="w-full"
-                  ></iframe>
-                  <div className="p-4 bg-white">
-                    <h3 className="font-semibold text-lg text-gray-900">Day Use & Conforto</h3>
-                    <p className="text-gray-600 text-sm mt-1">
-                      Piscinas, lazer e muita tranquilidade para relaxar após os passeios.
-                    </p>
-                  </div>
-                </div>
-
-                {/* VIDEO 6 */}
-                <div className="w-full rounded-2xl overflow-hidden shadow-lg">
-                  <iframe
-                    width="100%"
-                    height="350"
-                    src="https://www.youtube.com/embed/rgW9L-yGtMY"
-                    title="Réveillon em Pipa - SouMais Adventure"
-                    frameBorder="0"
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                    referrerPolicy="strict-origin-when-cross-origin"
-                    allowFullScreen
-                    className="w-full"
-                  ></iframe>
-                  <div className="p-4 bg-white">
-                    <h3 className="font-semibold text-lg text-gray-900">Réveillon em Pipa – RN</h3>
-                    <p className="text-gray-600 text-sm mt-1">
-                      Uma virada inesquecível com praia, música e toda organização da SouMais Adventure.
-                    </p>
-                  </div>
-                </div>
+                ))}
               </div>
             </div>
           </div>

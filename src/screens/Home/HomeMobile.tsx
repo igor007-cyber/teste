@@ -9,6 +9,66 @@ function HomeMobile() {
   const [currentFeature, setCurrentFeature] = useState(0)
   const [isMenuOpen, setIsMenuOpen] = useState(false)
   const [currentImageIndex, setCurrentImageIndex] = useState(0)
+  const [currentVideoIndex, setCurrentVideoIndex] = useState(0)
+  
+  // Imagens para a seção "SouMaisAdventure é"
+  const featureImages = [
+    'https://www.enervon.co.id/uploads/article/2023/05/22/c0d75391f0d5.jpg',
+    'https://img.freepik.com/fotos-gratis/cachorro-brincando-na-praia_611712-913.jpg',
+    'https://d39l2hkdp2esp1.cloudfront.net/img/photo/141572/141572_00_2x.jpg?20180317085031',
+    'https://www.sanghafte.se/wp-content/uploads/2025/04/roliga-lekar-i-bilen-for-hela-familjen.jpg',
+    'https://es360.com.br/wp-content/uploads/2022/06/WhatsApp-Image-2022-06-02-at-13.28.56-1000x600.jpeg'
+  ]
+  
+  // Vídeos para a seção "Experiências reais"
+  const videos = [
+    {
+      id: 1,
+      url: 'https://www.youtube.com/embed/AMC-zCVzXpQ',
+      title: 'Aventura em Iguatu – Rope Jump',
+      description: 'Emoção garantida com o grupo da SouMais Adventure em um dos passeios radicais mais buscados.'
+    },
+    {
+      id: 2,
+      url: 'https://www.youtube.com/embed/MTaFLDQUHkM',
+      title: 'Passeio em Grupo – Litoral Nordestino',
+      description: 'Registro de uma viagem organizada com transporte, guia e tempo livre para curtir o destino.'
+    },
+    {
+      id: 3,
+      url: 'https://www.youtube.com/embed/y4uGygQ7aTA',
+      title: 'Momentos inesquecíveis',
+      description: 'Vídeo cheio de boas memórias, sorrisos e paisagens incríveis para guardar pra sempre.'
+    },
+    {
+      id: 4,
+      url: 'https://www.youtube.com/embed/qQE_k0SNdZo',
+      title: 'Tour pelas praias',
+      description: 'Aquele passeio completão, passando por vários pontos turísticos em um único dia.'
+    },
+    {
+      id: 5,
+      url: 'https://www.youtube.com/embed/HFqPKwcauO4',
+      title: 'Day Use & Conforto',
+      description: 'Piscinas, lazer e muita tranquilidade para relaxar após os passeios.'
+    },
+    {
+      id: 6,
+      url: 'https://www.youtube.com/embed/rgW9L-yGtMY',
+      title: 'Réveillon em Pipa – RN',
+      description: 'Uma virada inesquecível com praia, música e toda organização da SouMais Adventure.'
+    }
+  ]
+  
+  // Função para navegar para o próximo vídeo
+  const nextVideo = () => {
+    setCurrentVideoIndex((prev) => (prev >= videos.length - 1 ? 0 : prev + 1))
+  }
+  
+  // Função para navegar para o vídeo anterior
+  const prevVideo = () => {
+    setCurrentVideoIndex((prev) => (prev <= 0 ? videos.length - 1 : prev - 1))
+  }
   
   const headerRef = useRef<HTMLElement>(null)
   const sidebarRef = useRef<HTMLDivElement>(null)
@@ -402,35 +462,11 @@ function HomeMobile() {
         </div>
       </section>
 
-      {/* Metrics Mobile */}
-      <section className="w-full py-12 bg-gray-50">
-        <div className="w-full px-4">
-          <div ref={metricsRef} className="grid grid-cols-2 gap-4">
-            <div className="text-center">
-              <div className="text-3xl font-bold mb-1" style={{ color: '#0080C0' }}>15+</div>
-              <div className="text-sm font-medium" style={{ color: '#735E46' }}>Destinos</div>
-            </div>
-            <div className="text-center">
-              <div className="text-3xl font-bold mb-1" style={{ color: '#90C044' }}>500+</div>
-              <div className="text-sm font-medium" style={{ color: '#735E46' }}>Aventureiros</div>
-            </div>
-            <div className="text-center">
-              <div className="text-3xl font-bold mb-1" style={{ color: '#F6A32A' }}>50K+</div>
-              <div className="text-sm font-medium" style={{ color: '#735E46' }}>Km Percorridos</div>
-            </div>
-            <div className="text-center">
-              <div className="text-3xl font-bold mb-1" style={{ color: '#0080C0' }}>∞</div>
-              <div className="text-sm font-medium" style={{ color: '#735E46' }}>Experiências</div>
-            </div>
-          </div>
-        </div>
-      </section>
-
       {/* What Awaits You Section Mobile */}
       <section className="w-full py-12 bg-white">
         <div className="w-full px-4">
           <h2 ref={sectionTitleRef} className="text-2xl font-bold text-gray-900 mb-8 text-center">
-            O que te espera nesta aventura
+            O que te espera nesta aventura esse Mês?
           </h2>
           <div ref={cardsRef} className="grid grid-cols-1 gap-4 mb-8">
             <div className="bg-white rounded-xl shadow-lg overflow-hidden">
@@ -505,6 +541,187 @@ function HomeMobile() {
         </div>
       </section>
 
+      {/* Viagens do Mês Section Mobile */}
+      <section className="w-full py-12 bg-white">
+        <div className="w-full px-4">
+          <div className="text-center mb-8">
+            <h2 className="text-2xl font-bold text-gray-900 mb-4">
+              Viagens deste Mês
+            </h2>
+            <p className="text-sm text-gray-600 leading-relaxed">
+              Confira nossas aventuras programadas para este mês! Destinos incríveis esperando por você.
+            </p>
+          </div>
+          <div className="grid grid-cols-1 gap-6">
+            {/* Viagem 1 */}
+            <div className="bg-white rounded-xl shadow-lg overflow-hidden">
+              <div className="h-48 overflow-hidden">
+                <img
+                  src="https://tse4.mm.bing.net/th/id/OIP.3RFYKpLKB4f2B2Il9-D4jAHaDt?rs=1&pid=ImgDetMain&o=7&rm=3"
+                  alt="Destino 1"
+                  className="w-full h-full object-cover"
+                />
+              </div>
+              <div className="p-4">
+                <h3 className="text-lg font-bold text-gray-900 mb-2">Praia de Canoa Quebrada</h3>
+                <p className="text-gray-600 text-xs mb-2">
+                  <span className="font-semibold">Local:</span> Ceará, Brasil
+                </p>
+                <p className="text-sm text-gray-600 leading-relaxed">
+                  Uma das praias mais famosas do litoral cearense, com dunas, falésias coloridas e um pôr do sol inesquecível. Aventura e relaxamento em um só lugar!
+                </p>
+              </div>
+            </div>
+
+            {/* Viagem 2 */}
+            <div className="bg-white rounded-xl shadow-lg overflow-hidden">
+              <div className="h-48 overflow-hidden">
+                <img
+                  src="https://blog.maxmilhas.com.br/wp-content/uploads/2020/02/shutterstock_527144620-1536x1024.jpg"
+                  alt="Destino 2"
+                  className="w-full h-full object-cover"
+                />
+              </div>
+              <div className="p-4">
+                <h3 className="text-lg font-bold text-gray-900 mb-2">Chapada Diamantina</h3>
+                <p className="text-gray-600 text-xs mb-2">
+                  <span className="font-semibold">Local:</span> Bahia, Brasil
+                </p>
+                <p className="text-sm text-gray-600 leading-relaxed">
+                  Paraíso para os amantes de trilhas e cachoeiras. Paisagens deslumbrantes, grutas misteriosas e uma natureza exuberante te esperam nesta aventura única!
+                </p>
+              </div>
+            </div>
+
+            {/* Viagem 3 */}
+            <div className="bg-white rounded-xl shadow-lg overflow-hidden">
+              <div className="h-48 overflow-hidden">
+                <img
+                  src="https://images.pexels.com/photos/1007901/pexels-photo-1007901.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2"
+                  alt="Destino 3"
+                  className="w-full h-full object-cover"
+                />
+              </div>
+              <div className="p-4">
+                <h3 className="text-lg font-bold text-gray-900 mb-2">Fernando de Noronha</h3>
+                <p className="text-gray-600 text-xs mb-2">
+                  <span className="font-semibold">Local:</span> Pernambuco, Brasil
+                </p>
+                <p className="text-sm text-gray-600 leading-relaxed">
+                  O arquipélago mais desejado do Brasil! Águas cristalinas, vida marinha abundante e praias paradisíacas. Uma experiência única de mergulho e contato com a natureza.
+                </p>
+              </div>
+            </div>
+
+            {/* Viagem 4 */}
+            <div className="bg-white rounded-xl shadow-lg overflow-hidden">
+              <div className="h-48 overflow-hidden">
+                <img
+                  src="https://tolongedecasa.com/wp-content/uploads/2015/07/8-destinos-para-come%C3%A7ar-uma-viagem-9.jpg"
+                  alt="Destino 4"
+                  className="w-full h-full object-cover"
+                />
+              </div>
+              <div className="p-4">
+                <h3 className="text-lg font-bold text-gray-900 mb-2">Lençóis Maranhenses</h3>
+                <p className="text-gray-600 text-xs mb-2">
+                  <span className="font-semibold">Local:</span> Maranhão, Brasil
+                </p>
+                <p className="text-sm text-gray-600 leading-relaxed">
+                  Um verdadeiro deserto com lagoas de água doce! Paisagem única no mundo, com dunas brancas e lagoas azuis que formam um cenário de tirar o fôlego.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Vídeos Section Mobile */}
+      <section className="w-full py-12 bg-gray-50">
+        <div className="w-full px-4">
+          <div className="text-center mb-8">
+            <h2 className="text-2xl font-bold text-gray-900 mb-4">
+              Experiências reais da SouMais Adventure
+            </h2>
+            <p className="text-sm text-gray-600 leading-relaxed">
+              Veja como foram alguns dos nossos passeios! Aventura, diversão e paisagens incríveis. Aqui você sente um pouco do clima dos nossos grupos e dos destinos que visitamos.
+            </p>
+          </div>
+          {/* Carrossel de Vídeos Mobile */}
+          <div className="relative">
+            <div className="overflow-hidden">
+              <div 
+                className="flex transition-transform duration-500 ease-in-out"
+                style={{ transform: `translateX(-${currentVideoIndex * 100}%)` }}
+              >
+                {videos.map((video) => (
+                  <div 
+                    key={video.id} 
+                    className="w-full flex-shrink-0 px-2"
+                  >
+                    <div className="w-full rounded-xl overflow-hidden shadow-lg">
+                      <iframe
+                        width="100%"
+                        height="250"
+                        src={video.url}
+                        title={video.title}
+                        frameBorder="0"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                        referrerPolicy="strict-origin-when-cross-origin"
+                        allowFullScreen
+                        className="w-full"
+                      ></iframe>
+                      <div className="p-3 bg-white">
+                        <h3 className="font-semibold text-base text-gray-900">{video.title}</h3>
+                        <p className="text-gray-600 text-xs mt-1">
+                          {video.description}
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+            
+            {/* Setas de Navegação Mobile */}
+            <button
+              onClick={prevVideo}
+              className="absolute left-0 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white shadow-lg flex items-center justify-center hover:bg-gray-50 transition-colors z-10"
+              aria-label="Vídeo anterior"
+            >
+              <svg className="w-5 h-5 text-gray-800" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
+              </svg>
+            </button>
+            <button
+              onClick={nextVideo}
+              className="absolute right-0 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white shadow-lg flex items-center justify-center hover:bg-gray-50 transition-colors z-10"
+              aria-label="Próximo vídeo"
+            >
+              <svg className="w-5 h-5 text-gray-800" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+              </svg>
+            </button>
+            
+            {/* Indicadores de posição Mobile */}
+            <div className="flex justify-center mt-6 space-x-2">
+              {videos.map((_, index) => (
+                <button
+                  key={index}
+                  onClick={() => setCurrentVideoIndex(index)}
+                  className={`w-2 h-2 rounded-full transition-all ${
+                    currentVideoIndex === index
+                      ? 'bg-orange-500 w-6'
+                      : 'bg-gray-300 hover:bg-gray-400'
+                  }`}
+                  aria-label={`Ir para vídeo ${index + 1}`}
+                />
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* SouMaisAdventure Is Section Mobile */}
       <section ref={featureSectionRef} className="w-full py-12 bg-gray-50">
         <div className="w-full px-4">
@@ -560,6 +777,26 @@ function HomeMobile() {
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
                 </svg>
               </button>
+            </div>
+            
+            {/* Imagem da seção */}
+            <div className="w-full mt-6">
+              <div className="relative w-full h-64 rounded-xl overflow-hidden shadow-lg">
+                {featureImages.map((image, index) => (
+                  <div
+                    key={index}
+                    className={`absolute inset-0 transition-opacity duration-500 ${
+                      index === currentFeature ? 'opacity-100' : 'opacity-0'
+                    }`}
+                  >
+                    <img
+                      src={image}
+                      alt={features[currentFeature].title}
+                      className="w-full h-full object-cover"
+                    />
+                  </div>
+                ))}
+              </div>
             </div>
           </div>
         </div>
